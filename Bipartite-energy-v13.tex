@@ -1,0 +1,2128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{navy}{HTML}{183447}
+\definecolor{teal}{HTML}{006F71}
+\definecolor{dim}{HTML}{57727E}
+\hypersetup{bookmarksnumbered=true,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={Bipartite distance energy in three dimensions},
+ pdfsubject={A bound for two finite sets of arbitrary sizes},
+ pdfauthor={Research manuscript, AI-generated}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\makeatletter
+\def\ps@paper{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\color{dim}\sffamily\footnotesize BIPARTITE DISTANCE ENERGY\hfil 23 DECEMBER 2026}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\color{dim}\sffamily\footnotesize Discrete geometry\hfil Research manuscript\hfil \textbf{\thepage}}
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section[#1]{\color{navy}\sffamily\large #1}}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\im}{\operatorname{im}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\sub}[1]{\subsection[#1]{\color{teal}\sffamily\normalsize #1}}
+\newtheorem{cor}[lemma]{Corollary}
+\newtheorem{claim}[lemma]{Claim}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Bipartite distance energy\\[2pt] in three dimensions\par}
+\medskip
+{\color{teal}\sffamily\small Manuscript for review \enspace / \enspace Version 13\enspace / \enspace 23 December 2026\par}
+\bigskip
+\textbf{Abstract.}
+Let $X$ and $Y$ be finite sets of $m\le n$ points in
+three-dimensional Euclidean space. We prove that the number of
+ordered pairs of segments in $X\times Y$ of equal length is
+$O((mn)^{5/3}+mn^2)$. The sets may overlap and we count length
+zero. For one set of $n$ points this gives the distance energy
+bound $O(n^{10/3})$ conjectured by Lu and Meng in dimension three.
+For two sets of $n$ points the minimum number of distinct cross
+distances has order $n^{2/3}$, giving a negative answer to the
+spatial ratio question of Erd\H{o}s. If $X$ contains a noncollinear
+triple, we obtain $\gg(mn)^{1/3}$ distinct distances for every
+aspect ratio. To compare equal lengths we select segments
+simultaneously over all relevant multiplicity scales, controlling
+only the directions towards $X$. We then represent comparisons
+by intersections of three-dimensional affine spaces. When many
+comparisons give the same line, the corresponding orders of
+vanishing allow us to retain its full contribution in a single
+rank estimate.
+
+\smallskip
+{\small\textbf{Keywords.} Distinct distances, distance energy,
+incidences, polynomial method, rigid motions.\par
+\textbf{Mathematics Subject Classification (2020).} 52C10, 52C35.\par}
+
+\sect{Two sets and the second moment}\label{question}
+
+All implicit constants in the main results are absolute.
+We count ordered pairs, allowing $X$ and $Y$ to overlap.
+\begin{theorem}
+For finite $X,Y\subset\R^3$ with $1\le m=|X|\le n=|Y|$, put
+$r(t)=|\{(x,y)\in X\times Y:|x-y|=t\}|$.
+Then
+\begin{equation}
+  Q(X,Y):=\sum_{t\ge0} r(t)^2 \ll (mn)^{5/3}+mn^2.\label{energy}
+\end{equation}
+If $X$ is not contained in a line, then
+\begin{equation}\label{offaxis}
+    |D(X,Y)|\gg(mn)^{1/3},\qquad
+    D(X,Y)=\{|x-y|:x\in X,\ y\in Y\}.
+\end{equation}
+\end{theorem}
+\begin{cor}\label{chosen}
+By Cauchy--Schwarz, any $s$ distinct pairs in $X\times Y$ determine
+$\gg s^2/((mn)^{5/3}+mn^2)$ distances. In particular
+\[
+ |D(X,Y)|\gg \min\{(mn)^{1/3},m\}.
+\]
+For $n\ge C m^2$ with a sufficiently large absolute $C$, the
+minimum over all such sets is exactly $\lceil m/2\rceil$.
+Indeed \eqref{offaxis} suffices for noncollinear $X$. On a line
+at most two points have the same distance from a fixed point.
+For the upper bound put $n$ points on a unit circle and take
+the points at heights $\pm1,\ldots,\pm\lfloor m/2\rfloor$ on
+its axis, adding the origin for odd $m$. This also gives
+$Q(X,Y)=(2m-\mathbf1_{m\ {\rm odd}})n^2$.
+\end{cor}
+For $m=n$ the energy bound gives $O(n^{10/3})$,
+also for the unordered positive lengths of one $n$-point set.
+On a grid of $2n$ points in a cube of side $\lceil(2n)^{1/3}\rceil$
+there are $O(n^{2/3})$ possible squared distances. A split into
+two equal parts thus gives $Q\gg n^{10/3}$.
+Section~\ref{longside} gives a matching example for
+\eqref{offaxis} whenever $n\ge m^2$ and $m\ge3$.
+We make no claim of sharpness for every intermediate aspect ratio.
+
+If $g_3(n)$ denotes the least number of cross distances for disjoint
+sets of size $n$, and $f_3(n)$ the least number of positive
+distances on $2n$ points, the corollary and the grid give
+\[
+ n^{2/3}\ll g_3(n)\le f_3(n)\ll n^{2/3}.
+\]
+The middle inequality follows by splitting a minimising set.
+Thus $g_3(n)/f_3(n)$ cannot tend to zero. This concerns the
+spatial ratio in Erd\H{o}s \cite[problem 4]{E}. We read the
+ambient dimension as the fixed parameter $r$, as in the final
+question for $r=2,3$. The opening sentence prints $\R^n$, in
+which the $2n$ signed coordinate vectors would already have
+only two positive distances for $n\ge2$. The planar question in \cite{tracker} is a separate problem.
+
+Here the formula uses all $n^2$ choices of a pair, as in the
+independent indices of the 1992 question. We also obtain both
+comparisons if the two groups are allowed to overlap. A zero
+distance affects the size of the support by at most one.
+In an earlier version \cite[p.~35, (5)]{E88} overlap is explicit
+and the ordinary minimum is defined on $n$ points. With a
+three-dimensional denominator on $n$ points the same conclusion
+holds, by taking $X=Y$ and using the grid. If the printed $f_2(n)$
+is kept planar, the grid and the planar lower bound in \cite{GK}
+give instead $g_3(n)/f_2(n)\ll n^{-1/3}\log n\to0$. A later
+printing \cite[p.~6, problem 18]{E97} reverses the ratio and
+uses a repeated index in the expression for a distance. If
+that index is taken literally, a translation already gives just
+one matched length. With independent indices and both minima
+taken in dimension three, the reciprocal ratio is likewise
+bounded above and below by positive constants.
+
+\head{Related second moments.}
+Mathialagan \cite[Section 4]{Ma} used a bipartite distance energy
+and both colour directions within a direct planar motion.
+After evaluating lattice examples, Lu and Meng explicitly
+conjectured the corresponding ordinary energy bound in dimension
+three \cite[Conjecture 4.4]{LM22}. Compare the discussion in
+\cite[after Corollary 4.3]{LM} and see also \cite[Section 2.2]{TYZ}.
+Only the three-dimensional instance of their general formula
+is relevant here. In dimension at least four, two equal circles
+in mutually orthogonal two-planes about the same centre give
+quadratically many equal lengths, ruling out that formula
+\cite[pp.~165--166]{E60}.
+Up to constants the balanced case of \eqref{energy} is equivalent
+to the ordinary three-dimensional bound, by taking a union
+in one direction and equal sets in the other.
+Averaging the balanced case over $m$-element subsets of $Y$
+gives only $O(m^{4/3}n^2)$
+by Jensen's inequality, with a loss of $(n/m)^{1/3}$ when
+$m\le n\le m^2$.
+
+For comparison, if one colour contains no collinear triple,
+\eqref{energy} follows from Zahl \cite[Theorem 1.2]{Z}.
+Take that colour as centres and draw spheres of the $i$ most
+popular positive radii. No three contain a common circle, since
+their centres would be distinct and collinear. Thus the $i$th
+multiplicity is $O((mn)^{3/4}i^{-1/4}+n)$. Sum its square
+up to $\min(m,\lfloor(mn)^{1/3}\rfloor)$ and use $mn/i$
+afterwards. Zero length costs at most $m^2$. The common-circle
+condition can fail for multiple radii in general.
+
+The axis and circle occur in work on popular and favourite
+distances \cite{AEP,EHP,Swan}. That extremal problem assigns one
+radius per point. We count all pairs of equal lengths across
+two sets. For related planar proposals on exceptional mass
+and exact second moments see \cite{Bl}. For the planar problem,
+Hasegawa \cite{Has} and Alc\'antara \cite{Al} have proposed
+two-set lower bounds of order $n/\sqrt{\log n}$. Both discuss
+the one-set work of Price \cite{Pr}. Alc\'antara explicitly adapts
+that method. We use none of these planar proposals.
+
+\head{Method and attribution.}
+The proof builds on the ordinary distinct-distance method of
+OpenAI \cite{O}, following Tidor, Yu and Zakharov \cite{TYZ}.
+We give the component rank and flat concentration arguments
+in Sections~\ref{rank} and \ref{ruled}, specialised from \cite{O}.
+The geometry of projected secants and the count of rich motions
+also draw on these papers. A lower bound on the number of
+occupied lengths does not itself control their second moment.
+
+The main difficulty is to keep enough comparisons from each
+multiplicity scale while limiting the directions at each centre
+over \emph{all} scales. We select in order of decreasing popularity.
+An obstruction would place many edges in cones of small degree.
+We intersect several such cones and count what can lie on their
+common curves. For the lines this involves two planar incidence
+bounds with different roles, one controlling the density of each
+part of the graph and one adding their contributions.
+We then work at a single scale $A=(mn)^{1/3}$. In the graph
+of comparisons, many neighbours may yield just one line in a
+three-flat. Vanishing along the neighbouring flats forces a
+corresponding order on that line. This allows a rank argument
+to count all comparisons at once.
+
+Sections~\ref{basics}--\ref{finish} prove \eqref{energy} for disjoint
+sets with $m\le n\le m^2$, assuming Section~\ref{inputs}.
+Here $mn^2\le(mn)^{5/3}$, so Cauchy--Schwarz gives
+\eqref{offaxis} in this range. Section~\ref{longside} proves the
+remaining distance bound. Sections~\ref{rank}--\ref{richproof}
+supply the algebraic and motion estimates.
+
+\head{Reduction to disjoint sets with $n\le m^2$.}
+For $m\le n\le m^2$, suppose the disjoint case in this range
+is known. For disjoint sets with $n>m^2$, partition $Y$ into at most
+$2n/m^2$ groups of size at most $m^2$. Each group can be padded
+to $m^2$ distinct points outside $X$. Its multiplicity vector has
+$\ell^2$ norm $O(m^{5/2})$ by the first case. The triangle inequality
+gives \eqref{energy} for disjoint sets of all sizes.
+Now colour the union of two possibly intersecting sets independently
+red or blue, each with probability $1/2$, and restrict $X$ to red
+points and $Y$ to blue points. For $t>0$ the expected new multiplicity
+is $r(t)/4$, so its expected square is at least $r(t)^2/16$.
+The right side of \eqref{energy}, written symmetrically,
+is monotone in both sizes and zero if either is zero.
+Finally $r(0)^2\le m^2$. Thus it suffices to prove \eqref{energy}
+for disjoint sets in the first range to have it in full generality.
+\sect{One pruning for all ranks}\label{basics}
+
+Work with disjoint $X,Y$, $m\le n\le m^2$, and write
+\[
+  A=(mn)^{1/3},\qquad a_0=m/A,\qquad
+  1\le a_0\le \sqrt A,\qquad n=A^2/a_0.
+\]
+Let $r_i$ be the length multiplicities in decreasing order,
+fixing one global order of tied lengths and appending zeros. For each dyadic
+integer $M$ with $1\le M\le\delta_0 A$ take the block of ranks
+$M/2<i\le M$. Set
+\begin{equation}\label{scale}
+ \delta=M/A,\qquad
+ \alpha=\delta^{21/40}+K M^{1/3}/\sqrt A,\qquad
+ B=M/\alpha,\qquad H=\delta^{-9/20},\qquad h_0=\alpha n/K.
+\end{equation}
+Subscripts $M$ will specify the scale when necessary.
+Here $K\ge1$ is a sufficiently large absolute constant and
+$\delta_0>0$ is sufficiently small, chosen after $K$.
+We can assume $\alpha<1$ since $M^{1/3}/\sqrt A\le\sqrt\delta$.
+Until the end of Section~\ref{curves} implicit constants are
+independent of these two choices. We have
+\begin{equation}\label{margins}
+ \frac{a_0}A\le\frac{\alpha}{K}\le2\sqrt\delta,\qquad
+ \frac{Bn}{h_0^2}\le\frac1K,\qquad
+ \frac B A\le\delta^{19/40},\qquad HB\le A\delta^{1/40}.
+\end{equation}
+The second estimate uses $\alpha^3\ge K^3 M/n$.
+Both $B$ and $\alpha$ grow at least geometrically with the
+dyadic index. Importantly,
+\begin{equation}\label{loss}
+ \sum_M\frac{\alpha_M^2}{\delta_M}
+ \le 2\sum_M(\delta_M^{1/20}+K^2 M^{-1/3})\ll K^2.
+\end{equation}
+The two terms are summed from opposite ends. This is the reason
+for the cube root in \eqref{scale}.
+
+All algebraic sets are reduced over $\C$ unless otherwise stated.
+Degree is the degree of the projective closure. A union of curves
+is reduced and purely one-dimensional unless empty, with degree
+the sum over its distinct irreducible components. For $p\in\R^3$
+the distance polynomial over $\C$ is always
+$Q_p(z)=\sum_{j=1}^3(z_j-p_j)^2$, extending the real squared length.
+
+\sub{Covering vertices and separating points}
+In a block with $e_M$ edges repeatedly delete vertices of $X$ of
+degree below $\alpha n$ and vertices of $Y$ of degree below
+$\alpha m$, losing at most $2\alpha mn$ edges. We can choose,
+on each side, a list of $k=\lceil C/\alpha\rceil$ centres such
+that at least half the edges now left have both endpoints
+covered. A vertex is covered if its distances to three noncollinear
+members of the opposite list are block lengths.
+Indeed sample the centres independently and uniformly with
+replacement from the respective original sets. For a surviving
+vertex the chance of hitting fewer than three neighbours is
+below $1/10$ for $C$ large, by the binomial tail bound. Given
+at least three hits, the first three are independent uniform
+neighbours. Repetition or collinearity has probability
+$O(M/(\alpha m))=O(\delta^{19/40})$, since on any real line
+there are at most $2M$ neighbours of this vertex. Apply a union
+bound at the two ends and take expectations. Empty graphs cause
+no difficulty.
+
+Write $X_M,Y_M$ for the sets of covered surviving vertices.
+Retain only edges between them. The symbol $\le M$ as subscript
+denotes union over all blocks up to and including $M$.
+Use $X_*,Y_*$ for the two final unions.
+\begin{lemma}\label{crowd}
+Each of $X_{\le M}$ and $Y_{\le M}$ meets any real line in
+$O(B)$ points, a real plane in $O(B^2)$ and an irreducible
+curve of degree $d$ in $O(Bd)$. Each point in either of the
+two final sets has a polynomial of degree $O(A)$ separating
+it from all other points in that set.
+\end{lemma}
+\begin{proof}
+Work first in a block. Among three noncollinear centres at least
+two have distinct orthogonal projections on a given real plane.
+Two prescribed squared distances to them give at most two points
+of the plane by subtraction. This gives $O(k^2M^2)$ possibilities.
+On any irreducible curve the squared-distance polynomials to three
+noncollinear real centres cannot all be constant. Subtraction
+would confine the curve to a line with real direction, on which
+the remaining quadratic has nonzero leading coefficient. Thus
+each covered point on the curve belongs to one of at most $kM$
+spheres not containing the curve. B\'ezout gives $O(kMd)$
+points, also giving the claim for lines. Sum using geometric
+growth of $B$.
+
+Here is a direct separator, also for a real point $p$ outside the
+block. Let $\Sigma$ be the at most $kM$ equations of the listed
+spheres. For a point $q$ write $H_q$ for the product of those
+equations in $\Sigma$ which do not vanish at $q$. Put
+$T_q(z)=Q_p(z)H_q(z)$. Its value at $q\ne p$ is nonzero
+for real $p,q$. For the set $E$ of covered points in
+this block other than $p$, the following polynomial has degree
+at most $4kM+2$.
+\[
+          H_p(z)\left(1-\sum_{q\in E}
+                      \frac{T_q(z)}{T_q(q)}\right).
+\]
+Its value at $p$ is nonzero. Consider $x\in E$ for which
+$H_p(x)\ne0$. All listed spheres through $x$ contain $p$.
+Three of them have noncollinear centres and intersect in at
+most two real points, by subtraction and restriction to a line.
+Thus every $q\in E\setminus\{x\}$ misses one of these three
+spheres, so $H_q(x)=0$. Only the summand $q=x$ survives,
+and its value is one. This proves separation within the block.
+Multiply over all blocks and normalise at $p$ to obtain degree
+$O(\sum_M B_M)=O(A)$.
+\end{proof}
+
+\sub{Planes and rich lines}
+
+\begin{lemma}\label{heavy}
+In a block, or in a prefix up to $M$, call a real plane heavy
+if it contains more than $h_0$ of the covered vertices from both
+sets combined. The sum of their populations over the heavy planes
+is $O(n)$. The number of pairs of covered vertices, one in each
+cloud, lying in such a plane and at a length of rank at most $M$
+is at most
+\begin{equation}\label{plane-removal}
+ O\big((K^{1/3}\delta^{3/10}+K^{-2}+\delta^{19/40})\alpha mn\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A heavy plane is spanned, since every line contains $O(B)$
+covered points and
+$B/h_0=(Bn/h_0^2)(h_0/n)\le\alpha/K^2$ by \eqref{margins}.
+For the sum $S$ of the
+populations $q$ of these planes, Cauchy--Schwarz on point
+multiplicities and the same line bound for pairwise intersections
+give $S^2\le2n(S+O(B S^2/h_0^2))$. By \eqref{margins}, $S\le4n$.
+
+In any such plane at most $O(M((mq)^{2/3}+m+q))$ pairs qualify
+by the planar unit distance bound \cite{Szekely} in its two-set
+form. For a single length draw the circles of that radius around
+the at most $m$ points of $X$ in the plane, joining consecutive
+incident points of $Y$ on each circle. Omit circles with fewer
+than three such points, at a cost $O(m)$. Edge multiplicity
+is at most two, since a pair determines at most two circles of
+the given radius. Retain one edge per pair. Its crossing number
+is $O(m^2)$ by circle intersection, after local perturbations.
+The crossing lemma \cite[Theorem~1]{Szekely} gives
+$O(q+(mq)^{2/3})$ edges, as asserted.
+There are $O(n/h_0)$ planes. Sum by H\"older and divide by $mn$
+to obtain
+\[
+ O\left(\delta(n/h_0)^{1/3}+M/h_0+M/m\right).
+\]
+Here $\delta(K/\alpha)^{1/3}\le K^{1/3}\delta^{3/10}\alpha$,
+$M/h_0=\alpha B/h_0\le\alpha/K^2$ and $M/m\le\delta$.
+\end{proof}
+
+We use Szemer\'edi--Trotter \cite{ST}, in the form with the two
+linear terms \cite[Theorem~2]{Szekely}, also in space by generic
+projection. The number of lines containing at least $h\ge2$ of
+$m$ points is $O(m^2/h^3+m/h)$, using pairs of points for
+bounded $h$. For $L$ spatial lines, at most
+$D$ in any plane, and $n$ points, we shall also use
+\begin{equation}\label{spatial}
+ I\ll n+L+n^{1/2}L^{3/4}+n^{2/3}(L D)^{1/3}.
+\end{equation}
+We may take $1\le D\le L$ for nonempty line sets.
+For $k\ge3$, rounded up to an integer, \cite[arXiv Theorem~4.5]{GK}
+bounds the number of points on at least $k$ lines by
+$O(L^{3/2}/k^2+LD/k^3+L/k)$. The threshold three avoids the
+regulus issue for two-rich points.
+For $k\le\sqrt L$ the last term is absorbed in the first. On dyadic
+ranges sum $O(k)$ times the minimum of $n$ and that bound,
+splitting at $k=L^{3/4}/\sqrt n$ and $k=(LD/n)^{1/3}$ for the
+two terms. The points on more than $\sqrt L$ lines number
+$O(\sqrt L)$ for $L\ge 9$. Their incidences are $O(L)$ since each
+line with $j$ such points contributes at most $1+\binom{j}{2}$,
+and pairs determine lines. Small $L$ and degrees below three cost
+$O(n)$.
+
+In the block first remove the pairs from Lemma~\ref{heavy}.
+Next at each $y\in Y_M$ remove edges along any line through $y$
+carrying more than $H$ points of $X_M$. If $H\ge 2M$ we skip
+this second removal, as there are at most $2M$ actual neighbours
+on a line. Otherwise group the lines by dyadic multiples $h$ of
+$H$, $h<2M$. Use $[h,2h)$ points of $X_M$ in each group,
+including all higher counts in the last one. Every incidence
+with a centre in $Y_M$ costs at most $2h$ removed edges, also
+in this last group. We need only lines in no heavy plane.
+
+For $h\le\sqrt m$ the number of such lines is $L\ll m^2/h^3$,
+with at most $D\ll U^2/h^3+U/h$ in any plane, where
+$U=\min(m,h_0)$. This uses the line estimate on the points of
+$X_M$ in each nonheavy plane. Since $U^2\le mh_0$, the cost
+from \eqref{spatial} divided by $mn$ is at most
+\[
+ O\left(\frac h m+h^{-2}+h^{-5/4}
+       +\frac{(h_0/n)^{1/3}}h+n^{-1/3}h^{-1/3}\right).
+\]
+For $h>\sqrt m$ there are $L\ll m/h$ lines and at most
+$n+\binom L2=O(n)$ incidences. Summing the geometric estimates,
+the total relative cost is
+\[
+ \ll \delta+H^{-2}+H^{-5/4}+\delta^{1/6}H^{-1}
+               +n^{-1/3}H^{-1/3}\ll\delta^{21/40}.
+\]
+Here $n^{-1/3}\le A^{-1/2}\le\sqrt\delta$. This proves that
+the remaining graph $G_M$ satisfies
+\begin{equation}\label{prune}
+ e_M\le 2|G_M|+O(\alpha mn),\qquad
+ \#\{\text{neighbours on any line from }y\in Y_M\}\le H.
+\end{equation}
+We use the plane lemma again on prefixes below, where the heavy
+planes need not be the same.
+\sect{One selection towards the smaller set}\label{stars}
+
+For $y\in Y$ and $x\in X$ write $\pi_y(x)=[x-y]\in\PP^2$.
+We need the following assertion only in this orientation.
+Its proof occupies Sections~\ref{two}--\ref{curves}.
+
+\begin{prop}\label{sparse}
+Fix a prefix $G_{\le M}$ with $e\ge\alpha mn$ edges. At each
+$y\in Y_{\le M}$ of degree $d_y$ take any union $\Gamma_y$
+of curves in the direction plane of total degree at most
+$2d_y/(KA)$. At most $e/2$ prefix edges $(x,y)$ have $\pi_y(x)\in\Gamma_y$.
+This holds for all sufficiently large $K$, if $\delta_0$ is
+sufficiently small in terms of $K$. Empty unions are allowed.
+\end{prop}
+
+Process the neighbours of each $y\in Y_*$ in $\bigcup_M G_M$
+by increasing rank. Only edges of the very same length may be
+reordered. Accept an edge if adding its direction leaves
+\begin{equation}\label{control}
+ \#\{\text{distinct accepted directions on }C\}\le KA\deg C
+\end{equation}
+for every irreducible plane curve $C$. Repetitions of an accepted
+direction cost nothing. Denote the selected edges by $\mathcal S$.
+There is no second greedy test at $x$.
+
+In any prefix a rejection at $y$ is witnessed by an irreducible
+curve of degree $d$ through the rejected direction containing
+at least $\lfloor KAd\rfloor$ accepted directions by the end
+of that prefix. Choose one witness per rejection. Their distinct
+curves have total degree at most $2d_y/(KA)$ for large $K$.
+Indeed while the preceding sum is at most that bound,
+a new curve of degree $d$ meets their union in at most
+$2dd_y/(KA)\le KAd/4$ points by B\'ezout, since $d_y\le m\le A^{3/2}$.
+Thus each accounts for at least $KAd/2$ new accepted directions.
+The degree bound follows inductively from the budget $d_y$.
+
+\begin{lemma}\label{selection}
+Write $b_i$ for the number of segments of rank $i$ in $\mathcal S$.
+Then
+\[
+             Q\ll_{K,\delta_0} A^5+\sum_i b_i^2 .
+\]
+\end{lemma}
+\begin{proof}
+Put $R_M=\sum_{i\le M}r_i$ and $S_M=\sum_{i\le M}b_i$.
+If $e\ge\alpha mn$, Proposition~\ref{sparse} gives $e\le2S_M$.
+Otherwise use $e<\alpha mn$. Sum \eqref{prune} over blocks up to
+$M$ using the geometric growth of $\alpha$. This gives
+\[
+                     R_M\ll S_M+\alpha mn .
+\]
+For $M<i\le 2M$ we have $r_i\le R_M/M$, and $r_1=R_1$.
+Thus summing $R_M^2/M$ twice covers all ranks through $2M_{\max}$,
+where $M_{\max}$ is the last block. The error terms cost
+$O(K^2 A^5)$ by \eqref{loss}. Beyond $2M_{\max}$ use
+$r_i\le mn/i$ for a cost $O(A^5/\delta_0)$. If there are no
+blocks, $Q\le A^6<A^5/\delta_0$.
+
+For completeness,
+\begin{equation}\label{hardy}
+            \sum_M S_M^2/M\le6\sum_i b_i^2.
+\end{equation}
+Set $D_M=S_M^2/M$. The inequality
+$2(x+y)^2\le3x^2+6y^2$ and Cauchy--Schwarz on the next $M$
+terms give $4D_{2M}\le3D_M+6\sum_{M<i\le2M}b_i^2$.
+Sum up to $2M\le M_{\max}$ and use $D_1=b_1^2$.
+This proves the lemma with the same $b_i$ in every prefix.
+\end{proof}
+\sect{Intersecting pairs of cones}\label{two}
+
+Suppose there are more than $e/2$ counted edges in
+Proposition~\ref{sparse}, and set $\lambda=e/(mn)\ge\alpha$.
+At $y\in Y_{\le M}$ the affine cone $S_y$ determined by
+$\Gamma_y$ contains the counted neighbours. Each irreducible
+homogeneous equation of a component, evaluated at $z-y$,
+defines an irreducible surface of the same degree. Put
+$E_y=\deg S_y$, using zero for an empty cone and at all unused
+vertices of $Y$. We have
+\begin{equation}\label{class}
+ E_y\le 2a_0/K,\qquad
+ \sum_{y\in Y} E_y\le 2 e/(KA)=2\lambda n a_0/K.
+\end{equation}
+We will use
+\begin{equation}\label{room}
+ h_0\le \lambda n/K,\quad B\le h_0/K,\qquad
+ \frac{a_0^2}{\lambda m}=\frac{a_0}{\lambda A}\le\frac1K .
+\end{equation}
+
+\head{Controlling the planes.}
+Remove edges on heavy planes for the prefix by
+Lemma~\ref{heavy}. This takes at most $e/16$ for $K$ large
+and $\delta_0$ small enough. A nonreal plane component of $S_y$
+has real locus in a line or empty, so removing all its incidences
+costs $O(B\sum E_y)=O(e/K)$ by \eqref{class} and $B\le A$.
+Choose one remaining component $V_{yx}$ per counted edge.
+If the same component is chosen from two distinct centres, it
+must be a plane. Its equation is homogeneous about both vertices.
+Subtracting the Euler identities forces the derivative along their
+joining direction to vanish identically, leaving a binary
+homogeneous form, which splits over $\C$.
+The shared plane is real and nonheavy.
+
+\head{Pairs of centres.}
+Restrict to targets $x$ with at least $\lambda n/8$ incoming
+counted edges. At least $e/4$ incidences remain for large $K$.
+For any one of these centres at most $h_0+1$ others, including
+itself, can give the same chosen component. Indeed this is clear
+for planes, and for nonlinear components only the centre itself
+does so. Write $s_j$ for the group sizes by chosen component and
+$d=\sum_j s_j\ge\lambda n/8$. By \eqref{room} and
+$\lambda n\ge\alpha n\ge KA$, we have $h_0+1\le d/2$ for large $K$.
+Thus two independent uniform members of $Y$ hit $x$ on different
+chosen components with probability
+\[
+           (d^2-\sum_j s_j^2)/n^2\ge d^2/(2n^2)\ge\lambda^2/128.
+\]
+Take $\lceil\lambda^{-2}\rceil$ independent ordered pairs.
+Each retained target is captured with probability at least
+$1-\exp(-1/128)$. Its entire incoming count is
+then retained. The expected total retained count is $\gg e$,
+while the expected sum of $E_y E_{y'}$ over sampled pairs is
+$O(a_0^2/K^2)$ by independence and \eqref{class}.
+Some sample has total count $\gg e$ and degree sum
+$O(a_0^2/K^2)$ simultaneously. Indeed the count is at most $e$,
+so by Markov's inequality we can exclude the samples above a
+sufficiently large multiple of the degree expectation while losing
+at most half the expected count.
+
+For each sampled pair intersect every two distinct components
+from the two cones. Their intersections are empty or unions of
+curves. Indeed there is no common surface component, and two
+equations in affine three-space have no isolated component
+by the height theorem. By B\'ezout, the sum of degrees after pooling repetitions
+is $O(a_0^2/K^2)$. Every captured target belongs
+to such a curve. Nonreal lines contain at most one real point
+each, so discarding targets requiring them costs
+$O(n a_0^2/K^2)=O(e/K^3)$. Assign each remaining target
+to one curve containing it. For these distinct irreducible
+curves $T_i$ of degrees $d_i$ and assigned populations $n_i$,
+\[
+                 \sum_i n_i\le m,\qquad n_i\ll B d_i
+\]
+by Lemma~\ref{crowd}. For each centre the curves not contained
+in its cone contribute $O(E_y a_0^2/K^2)$ by B\'ezout.
+Summing costs $O(e/K^3)$ as $a_0^2\le A$.
+There are still $\gg e$ counted edges to targets whose assigned
+curve is contained in the centre's cone.
+\sect{Assigned lines with incomplete distance data}\label{lines}
+
+We adapt the terminal-curve estimate of \cite{O} to partial data.
+For assigned lines $T_i$, centres on the line itself contribute
+$O(Bm)=O(e/K^2)$ in all. Otherwise $T_i\subset S_y$
+forces its span with $y$ to be a plane component of $S_y$, since
+the lines from $y$ to $T_i$ fill that plane densely. The plane
+is real and nonheavy for the edges still counted.
+
+For each such plane $H$ let $Z_H$ consist of the centres in $Y_{\le M}$
+having $H$ as a component, and put $h_H=|Z_H|$. Thus
+\begin{equation}\label{planecharges}
+            h_H\le h_0,\qquad \sum_H h_H\le2e/(KA) .
+\end{equation}
+For an assigned line $T_i\subset H$, let $I_{Hi}$ count the
+remaining edges from $Z_H\setminus T_i$ to its assigned points.
+The graph does not have to contain all pairs between the two
+populations. In particular we need to account for the fraction
+of possible pairs actually present.
+
+\head{Two incidence estimates.}
+Write $n_i$ for the number of points assigned to $T_i$.
+For $I_{Hi}>0$ put $\rho=I_{Hi}/(h_Hn_i)$. In orthonormal
+coordinates in $H$ with $T_i$ the first axis the map
+$(u,v)\mapsto (u,u^2+v^2)$ is at most two-to-one. The condition
+of squared distance $s$ to $(a,0)$ becomes incidence with
+$w=2au+s-a^2$. Distinct pairs $(a,s)$ give distinct lines.
+With at most $Mn_i$ lines, Szemer\'edi--Trotter \cite{ST} gives
+\[
+  \rho h_Hn_i\ll (h_Hn_i M)^{2/3}+h_H+Mn_i,
+        \qquad \rho^3h_Hn_i\ll B^2 .
+\]
+For the second inequality, if the first term dominates, cube
+and use $M\le B$. For the linear terms use
+$\rho^3h_H n_i\le I_{Hi}$ since $0<\rho\le1$, and respectively
+$h_H\ll B^2$ and $n_i\ll B$ from Lemma~\ref{crowd}.
+
+For each $i$, a centre off $T_i$ determines at most one plane
+through it and $T_i$. Each of the $O(B)$ centres on $T_i$ lies
+in at most $2a_0/K$ of the sets $Z_H$, by \eqref{class}. Hence
+\[
+  \sum_{H,i:T_i\subset H} h_Hn_i
+       \le mn+O(B a_0m/K)\ll mn
+\]
+since $B a_0\le A a_0\le n$. Densities below $\delta^{3/4}$
+therefore cost $O(\delta^{9/40}e)$ by $e\ge\alpha mn$.
+For the remaining incidences,
+\[
+ \rho^{8/3}h_Hn_i\ll R,\qquad R=B^2\delta^{-1/4}.
+\]
+
+Cut by a generic real plane. The $T_i$ give distinct points,
+the planes $H$ give distinct lines, and all containments give
+incidences. For dyadic $h,b\ge1$ put
+\[
+ D_h=\sum_{h\le h_H<2h}h_H,\quad N_b=\sum_{b\le n_i<2b}n_i,
+       \quad D=\sum_h D_h\le2e/(KA).
+\]
+Each retained incidence in these classes costs at most
+$O(hb\min\{1,(R/(hb))^{3/8}\})$. Apply Szemer\'edi--Trotter
+to at most $D_h/h$ lines and $N_b/b$ points. The resulting cost is
+\[
+ \ll bD_h+hN_b+R^{1/3}\chi(hb/R)(D_hN_b)^{2/3},
+         \qquad \chi(x)=\min(x^{1/3},x^{-1/24}).
+\]
+The two linear terms sum to $O(BD+h_0m)=O(e/K)$ over nonempty
+classes. Each row or column sum of $\chi(hb/R)$ is bounded
+by two geometric series. By Cauchy--Schwarz,
+\[
+ \sum_{h,b}\chi(hb/R)(D_hN_b)^{2/3}
+ \ll \left(\sum_h D_h^{4/3}\right)^{1/2}
+     \left(\sum_b N_b^{4/3}\right)^{1/2}
+ \le(Dm)^{2/3}.
+\]
+The cube of the last cost relative to $e$ is bounded up to a
+constant by
+\[
+  \frac{RD^2m^2}{e^3}\ll
+  \frac{B^2\delta^{-1/4}m^2}{K^2A^2e}
+  \ll K^{-2}\delta^{19/20-1/4-21/40}
+    =K^{-2}\delta^{7/40},
+\]
+using $e\ge\delta^{21/40}m^2$. Apply the weighted
+arithmetic--geometric mean inequality to $K^{-1},\delta^{7/40}$
+with weights $2/3,1/3$. All assigned lines together cost
+$O((K^{-1}+\delta^{7/40})e)$.
+\sect{Assigned nonlinear curves}\label{curves}
+
+We use the three-dimensional multiplicity argument of
+\cite[\S4]{O}, related to \cite[\S\S10.2--10.3]{TYZ}.
+For an assigned nonlinear curve put $d_i=\deg T_i$, so
+$n_i\le C_{\rm curv} B d_i$ by Lemma~\ref{crowd}. Its projected image from a
+centre $p$ means the closure of $\pi_p(T_i\setminus\{p\})$.
+This is a curve. Containment in $S_p$ forces the image to be
+a component of $\Gamma_p$.
+
+\head{Small exceptional sets.}
+A line image requires $T_i$ to be planar with $p$ in its plane.
+If the plane is nonreal it contains $O(B)$ centres. For
+real nonheavy planes there are at most $h_0$ each. Both cost
+$O(m(h_0+B))=O(e/K)$ by \eqref{room} after summing against $n_i$.
+All the edges on heavy planes were already discarded.
+
+We can also omit centres of multiplicity
+$\mu_p(T_i)>d_i/2$, taking multiplicity zero off the curve.
+There are $O(1)$ such centres per nonlinear curve. Here and below
+we use the plane curve estimate
+\begin{equation}\label{polar}
+ \sum_{z:\mu_z\ge2}\mu_z^2\le2d(d-1)
+\end{equation}
+for a reduced irreducible plane curve of degree $d$, by intersecting
+with a general first polar, of degree $d-1$ and local multiplicity
+at least $\mu_z-1$. A general linear projection to a plane is
+birational and preserves degree and does not decrease multiplicity
+at the prescribed finite list of points, whose images are distinct.
+Indeed a general projection centre avoids the join of each
+prescribed point with the curve and its tangent directions there.
+General lines through the image point pull back to plane sections
+through that point. Birationality follows since secants have a
+two-parameter family, so a general point of space lies on at most
+finitely many of them. One can also use \cite[\S3]{O}. Apply
+\eqref{polar} to the image. A plane irreducible conic is smooth.
+Thus this deletion costs $O(m)=O(e/K)$, since $\lambda n\ge KA$.
+
+Group the surviving indices for $p$ according to their common
+nonlinear image $\gamma$ and put $d_\gamma=\deg\gamma$. Let $t_i$ be
+the generic degree of projection from $T_i$ to $\gamma$, depending
+on $p$. Pulling back a general line in the direction plane gives
+a plane through $p$ with intersection degree $d_i$ and local
+contribution $\mu_p(T_i)$ at the centre. On the normalisation,
+each branch over $p$ contributes the minimum order of the three
+translated affine coordinates, since a general linear combination
+has that order. Their sum is the multiplicity at $p$ and this
+is the full fixed divisor of the system of planes through $p$. Thus
+\begin{equation}\label{projdegree}
+          t_i d_\gamma=d_i-\mu_p(T_i)\ge d_i/2 .
+\end{equation}
+
+We use the admissibility criterion and degree sum of
+\cite[Section 4, projected secants]{O}.
+\begin{lemma}\label{triple}
+Call an ordered triple $(i,j,k)$ in such a group admissible if
+each index occurs at most its projection degree times. For any
+fixed ordered triple,
+\[
+   \sum_{p:\ (i,j,k)\ \mathrm{admissible\ at}\ p} d_\gamma^{-2}\ll 1.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume the sum is nonempty. Choose $v$ general on $T_i$,
+simultaneously for all centres in the sum. The directions
+$[p-v]$ are distinct, since $T_i$ is not a line and $v$ can
+avoid every line joining two of the finitely many centres.
+
+We need the following secant observation. Suppose $U,V$ are
+nonlinear irreducible curves and for a general $(x,y)\in U\times V$
+the line $xy$ contains a third distinct point $z$ of a fixed
+irreducible curve. Then $U,V$ lie in a common plane.
+Indeed the incidence of such triples has a component dominant
+and generically finite over $U\times V$. In characteristic zero
+we can differentiate a local branch at a general triple. Write
+$z=(1-\lambda)x+\lambda y$ with $\lambda\notin\{0,1\}$.
+Modulo the joining line direction, the derivative of $z$ must
+contain the respective multiples of both projected tangent
+directions, from varying the two points separately. Neither
+projected tangent vanishes generically, since the other curve
+is nonlinear. In particular the branch is nonconstant in $z$,
+so we may work at a smooth point of its target curve.
+The derivative has rank at most one, so the two
+tangent lines are coplanar. For fixed general $x$, projection of
+$V$ to the pencil of planes through the tangent line at $x$
+therefore has zero derivative at general $y$. This map is
+constant in characteristic zero. The plane containing $V$ is
+unique and must contain each such $x$, proving the observation.
+The same argument allows $U=V$ by working off the diagonal.
+
+It follows that the projections of $T_j,T_k$ from $v$ are
+birational onto their respective images. Those images are distinct
+unless $j=k$. Indeed failure would give a third point on a general
+secant from $T_i$ to the relevant target curve, either on that
+curve or on the other one. Here $v$ is the moving projection
+centre, as distinct from the original centres $p$. Even failure
+on a dense set of $v$ would suffice. The constructible incidence of
+such thirds would project densely to the product, since over each
+such $v$ it contains a dense set in the other factor. One component
+would therefore dominate. A common plane of $T_i$ and a distinct
+target curve is impossible. From inside that plane the group
+image would be a line, and from outside the projection of the plane
+is injective. For a repeated $i$ the common-plane alternative
+makes $T_i$ planar. Its nonlinear projection from the original $p$
+would then have map degree $t_i=1$, contrary to admissibility.
+
+Take $v$ also outside the intersection of $T_i$ with each
+target curve different from $T_i$. For every original centre $p$ use the
+normalisations of the projective closures. Avoid the singular
+points of the common image, the branch values and the images
+of points over singularities of the sources or over infinity.
+Also avoid the finitely many image values of branches over the
+projection centre, where the normalised map extends.
+These are finite exclusions, simultaneously possible since every
+map under consideration to the common image is nonconstant and
+there are finitely many original centres.
+
+At each centre in the sum, the line $pv$ contains at least
+\[
+ t_j-\mathbf1_{i=j},\qquad t_k-\mathbf1_{i=k}
+\]
+distinct points other than $v$ on the respective curves. Indeed
+the direction from $p$ to $v$ is general in $\gamma$, so that
+the preimages are distinct and smooth and avoid the projection
+centre. Each displayed number is at least half the respective
+$t$, by admissibility. In projection from $v$ these points give
+distinct branches for each of the two images at $[p-v]$.
+Here one uses birationality, which identifies the nonsingular
+projective models of source and image. The smooth points on each
+source give different points on its normalisation, even if the
+branches in the image share a tangent. The
+multiplicities of the two images at $[p-v]$ are therefore at
+least $d_j/(4d_\gamma)$ and $d_k/(4d_\gamma)$ by \eqref{projdegree}.
+
+For distinct images, B\'ezout bounds the sum of the products of
+these multiplicities by $d_jd_k$, since projection does not
+increase degree. For the same image, $j=k$ and the residual number
+of branches is at least two, even if $i=j=k$. Use \eqref{polar}
+to bound the sum of squares by $2d_j^2$. Both cases give the
+claimed bound.
+\end{proof}
+
+We finish Proposition~\ref{sparse}. Let
+$W_{p,\gamma}=\sum_i n_i$ in each surviving nonlinear group.
+Groups with $W_{p,\gamma}\le C_3 B d_\gamma$ for a fixed large $C_3$
+cost $O(B\sum E_y)=O(e/K)$.
+Here $d_\gamma$ denotes image degree as in Lemma~\ref{triple}.
+In each remaining group of mass $W$ an inadmissible triple repeats
+an index with $t_i\le2$, hence $n_i\le4C_{\rm curv} B d_\gamma$.
+Its total weight, summing over all such triples,
+is at most $3W\sum_{t_i\le2}n_i^2\le12 C_{\rm curv} B d_\gamma W^2$.
+Take $C_3\ge 24 C_{\rm curv}$. At least half the mass $W^3$ is admissible.
+
+Since each remaining group contributes at most its mass, it
+suffices to bound the sum of these masses.
+By H\"older, $\sum_{p,\gamma} d_\gamma\le 2 e/(KA)$ and
+Lemma~\ref{triple},
+\[
+ \frac{(\sum W_{p,\gamma})^3}{2(2e/(KA))^2}
+ \le \sum_{p,\gamma}d_\gamma^{-2}
+     \sum_{(i,j,k)\ {\rm admissible}} n_i n_j n_k
+ \ll (\sum_i n_i)^3\le m^3 .
+\]
+Thus $\sum W_{p,\gamma}\ll e/K$, since the cube of the ratio
+to $e$ is
+\[
+ O\left(\frac{m^3}{K^2 A^2e}\right)
+   = O\left(\frac{a_0^2}{K^2\lambda n}\right)\ll K^{-3}
+\]
+by \eqref{room}. Together with Section~\ref{lines}, this bounds
+the count surviving Section~\ref{two} by
+$O((K^{-1}+\delta_0^{7/40})e)$, contradicting its absolute
+lower bound for sufficiently large $K$, then sufficiently small
+$\delta_0$. This proves Proposition~\ref{sparse}.
+From now on fix these absolute constants.
+\hfill$\square$
+\sect{Algebraic and geometric estimates}\label{inputs}
+
+We state the inputs to the count of comparisons, with
+$A=(mn)^{1/3}$. The constants are independent of $m,n$.
+The algebraic estimates use the complex numbers and fixed
+ambient dimension.
+\head{Rank of components.}
+For an affine set $U$ write $H_U(D)$ for the dimension of the space
+of restrictions of polynomials of degree at most $D$. In projective
+space use forms of degree exactly $D$. Take the common zero locus
+of all such polynomials vanishing on $U$, called its envelope.
+It has the same rank at $D$ as $U$. If its components of a given
+dimension $j$ have total degree $a_j$, then
+\begin{equation}\label{hilbert}
+                      H_U(D)\gg a_j D^j,\qquad D\ge1 .
+\end{equation}
+We use this with ambient dimension at most six.
+The lower bound allows components of other dimensions in the
+same system. For the proof see Section~\ref{rank}.
+
+\head{Very rich motions.}
+Suppose two clouds in $\R^3$ have at most $m,n$ points,
+respectively, $m\le n\le m^2$, and at most $2A$ points on
+each line. For every Euclidean isometry $g$ of either orientation
+let $k_g$ count the points of the first cloud taken to the second.
+For an absolute $C_*>2$,
+\begin{equation}\label{rich}
+       \sum_{g:k_g\ge C_* A} k_g^2\ll A^5 .
+\end{equation}
+The sum is finite since more than $2A$ matches give a noncollinear
+triple. The proof in Sections~\ref{incidence}--\ref{richproof}
+uses only cardinality and line bounds.
+
+\head{Concentration for alternating matrices.}
+Let $e=3$ or $4$, $r=e-1$ and $s=\binom{e-1}{2}$. In the affine space
+of complex skew-symmetric $e$ by $e$ matrices consider the $s$-flats
+\[
+  F_\lambda=\{T:Tv=y\},\qquad
+  \lambda=[v:y]\in\PP^{2e-1},\quad v\ne0,\quad v\cdot y=0 ,
+\]
+using the bilinear dot product. Their directions have common
+kernel $\C v$ (intersect the kernels of all matrices killing $v$),
+so the flat determines $\lambda$. We need two versions of algebraic concentration.
+\begin{enumerate}
+\item For $e=4$ suppose a sample of at most $C_0 A^3$ distinct parameters has
+homogeneous separators of positive degree at most $C_0 A$,
+and each linear projective three-space in the parameter quadric
+contains at most $C_0 A^2$ of the sample. Then each
+$(3+h)$-dimensional irreducible component $V$ of a locus
+in matrix space defined by polynomials of degrees at most $A$,
+$h=1,2$, contains $O_{C_0}(\deg(V) A^h)$ of the flats. This
+is the case $r=s=3$ needed from
+\cite[Theorem~A.1(a)]{O}.
+\item For $e=3$ take a finite sample of distinct line parameters.
+Assume that it meets every irreducible projective curve of degree
+$d$ in at most $C_0(K A d+d^2)$ points, and each projective
+two-plane in the quadric in at most $C_0 A$ points.
+For every nonzero polynomial $f$ of degree at most $A$ we have
+\begin{equation}\label{weightedlines}
+             \sum_\lambda \operatorname{ord}_{F_\lambda} f
+                         \ll_{C_0} K A^2 .
+\end{equation}
+The order is the least total exponent in the two normal coordinates
+in an affine coordinate system with the line given by their
+vanishing. Equivalently, it is the greatest $k$ for which $f$
+lies in the $k$-th power of the line ideal.
+\end{enumerate}
+Here $K\ge1$ and the implied constant in \eqref{weightedlines}
+is independent of $K$. Section~\ref{ruled} proves both assertions,
+allowing repeated use of one line in the second.
+
+\sect{The comparison graph}\label{graph}
+
+Choose a rotation $R$ such that no nonzero displacement in
+$X_*\cup Y_*$ sums to zero with a nonzero displacement in
+$R(X_*\cup Y_*)$. This avoids finitely many proper conditions.
+Use the two vertex classes
+\[
+           X_*\times RY_* \qquad\text{and}\qquad Y_*\times RX_* .
+\]
+Join $(x,Ry)$ to $(y',Rx')$ exactly when $(x,y')$ and $(x',y)$
+belong to $\mathcal S$ and have the same length.
+The correspondence with ordered comparisons is bijective, even
+for two copies of the same edge. Thus there are at most $2A^3$
+vertices and $\sum_i b_i^2$ edges.
+
+For an isometry $g$, let $k_1(g),k_2(g)$ count matches $(p,gp)$
+in the two classes. If $k_1+k_2\ge 2C_* A$, delete all edges
+between such matches. The cost is $O(A^5)$ by
+\eqref{rich}, since the larger count is at least $C_*A$ and
+the smaller is bounded by the larger. Apply the estimate to
+$X_*,RY_*$ or, by inversion, to $RX_*,Y_*$. The line bounds hold
+by Lemma~\ref{crowd} since $B\le A\delta_0^{19/40}$ and we
+can take $\delta_0$ sufficiently small. In the remaining graph fewer than $2C_*A$
+neighbours can be matches of a single motion together with their
+base vertex.
+
+By Lemma~\ref{selection} it suffices to show that there are
+$O(A^5)$ remaining edges. We prove that every nonempty induced
+subgraph now has a vertex with $O(KA^2)$ neighbours. This
+property will follow by adding the corresponding flats in a
+random order and estimating how often a flat can increase the
+rank of polynomial restrictions.
+
+\head{Global flats.}
+For each surviving vertex write $v_0=(p+q)/2$, $y_0=(p-q)/2$.
+Use coordinates $(Z,c)$ with $Z$ skew-symmetric of size three and
+$c\in\C^3$. Associate the three-flat
+\[
+ F_{p,q}=\{(Z,c):Zv_0+c=y_0\}.
+\]
+The real three-flat is the construction of Bardwell-Evans and
+Sheffer \cite[Theorem~6.1 and (28)]{BS}. We use the complex
+coordinates and homogenisation of \cite[Section~2]{O}.
+This is the $e=4$ flat for
+\[
+ T=\begin{pmatrix}Z&c\\-c^{\mathsf T}&0\end{pmatrix},
+ \qquad [v:y]=[(v_0,1):(y_0,-v_0\cdot y_0)] .
+\]
+The last coordinate equation follows by dotting with $v_0$.
+These parameters on the quadric are all distinct, and at most
+$2A^3$ in number.
+
+We need separators on $X_*\cup Y_*$ to handle both classes at once. Indeed the proof by products in
+Lemma~\ref{crowd} works at any real $p$, including an external point,
+so multiply the two products, treating the two clouds separately.
+Use the rotated analogue for the second coordinate. Substitute
+$p=v_0+y_0$, $q=v_0-y_0$ and homogenise to positive degree $O(A)$
+with the last coordinate of $v$. Moreover for any two parameters
+in a common linear subspace of the quadric, polarisation gives
+$(v_0-v'_0)\cdot(y_0-y'_0)=0$. Thus $|p-p'|^2=|q-q'|^2$.
+The points are real, so $p$ determines $q$ within such a family.
+In each class there are at most $m$ such points since either
+coordinate determines the other. The total is at most $2m\le2A^2$. The global concentration
+estimate of Section~\ref{inputs} applies.
+
+\head{Lines inside a flat.}
+On $F_{p,q}$ eliminate $c$ and use $Z$ as coordinates. Put
+$u=p'-p$ and $w=q'-q$ for a neighbour. Its flat intersects ours in
+\[
+                    Z(u+w)=u-w .
+\]
+This is the $e=3$ line for $[v:y]=[u+w:u-w]$. Indeed $u+w\ne0$
+and $|u|=|w|$. Many neighbours
+can now give the same line. For the moment take just the distinct
+parameters. In coordinates $[u:w]$ the quadric is
+$u\cdot u=w\cdot w$. For parameters in a common linear subspace
+of it, polarisation says
+\[
+                   u_i\cdot u_j=w_i\cdot w_j
+\]
+for each pair of representatives. Equality of real Gram matrices
+gives an isometry of spans carrying each $u_i$ to $w_i$. Extend
+this to $S\in O(3)$. The motion $z\mapsto q+S(z-p)$ matches all
+these vertices and the base vertex. By the deletion above there
+are fewer than $2C_*A$ such neighbours, including repeats.
+
+\head{Concentration on curves.}
+Let $\Lambda$ be an irreducible curve of degree $d$ on the local
+parameter quadric. At each base label exactly one of the
+displacements, say $w$, runs from the $Y$-side to the $X$-side
+(including the corresponding rotated copies, even if $m=n$).
+When needed interchange $u,w$ in the following count. The rotation
+does not affect the degrees of curves or any of the caps.
+Only parameters with $u,w$ both nonzero are counted.
+
+Suppose projection to $[w]$ is nonconstant on $\Lambda$.
+Its plane image closure $\Gamma$ has degree $b\le d$ by pulling
+back a general line. By \eqref{control} at most $KAb$ directions
+of the selected star lie on $\Gamma$. For $k=b+\lceil KA\rceil$,
+the dimension of degree-$k$ forms modulo the equation of $\Gamma$
+is
+\[
+  \binom{k+2}2-\binom{k-b+2}2=b(k+1)-\tfrac12 b(b-1)>KAb.
+\]
+Thus some such form vanishes at all those directions without
+vanishing on $\Gamma$. Its pullback does not contain $\Lambda$.
+B\'ezout bounds the number of distinct sample parameters on
+$\Lambda$ by $kd\ll KAd+d^2$, even above singular points.
+
+Suppose instead that $[w]$ is constant. In block $M$ the actual
+vector $w$ has at most $H_M$ choices, by the line deletion.
+Fix such a vector. In the projective subspace where the second
+entry is proportional to it, taking representatives with this
+second entry fixed is an affine chart. In this chart the possible
+$u$ on $\Lambda$ lie on a curve of degree at most $d$. Hence
+the opposite endpoints in the larger cloud, by translation
+and undoing any rotation, form a subset of $Y_M$ on such a curve.
+There are $O(B_M d)$ choices by Lemma~\ref{crowd}. Both
+displacements belong to the same block because their lengths
+agree. Thus the number of neighbours on $\Lambda$, even counting
+repeated lines, is at most
+\[
+  O\left(d\sum_M H_M B_M\right)
+           \ll d A\sum_M\delta_M^{1/40} \ll d A
+\]
+by \eqref{margins}. The last sum is geometric. These alternatives verify
+the hypotheses of \eqref{weightedlines}. A curve not contained
+in the quadric meets it in at most $2d$ points.
+
+\sect{Rank increments and repeated lines}\label{finish}
+
+Put $D=\lfloor A\rfloor$. Take any nonempty subfamily $\mathcal F$
+of the surviving three-flats, $m_*=|\mathcal F|$
+and $V$ their union. Form its envelope at $D$ in the six-dimensional
+affine space. Each flat is contained in an irreducible component.
+For the components of dimension $3+h$ with total degree $a_h$, the
+number of flats assigned there is $O(a_h A^h)$. For $h=1,2$ this
+is the global estimate just verified, since the envelope is cut out
+by equations of degree at most $D\le A$. For $h=0$ a containing
+component must equal the flat, and for $h=3$ the bound follows
+from $m_*\le 2A^3$. One of these four dimension classes
+accounts for at least $m_*/4$ flats. Applying \eqref{hilbert}
+in that class and using $D\ge A/2$ gives
+\[
+             H_V(D)\gg m_* A^3 .
+\]
+
+Order $\mathcal F$ uniformly at random. Write $\Delta_F$ for
+the increase of $H(D)$ upon adjoining $F$ to the union of the
+preceding flats. This number is nonnegative, at most
+$\binom{D+3}{3}$, and the sum of the increments is $H_V(D)$.
+If $\Delta_F>0$ there is a polynomial of degree at most $D$
+zero on the preceding flats but not identically zero on $F$. This follows
+by comparing the kernels of the restriction maps. Write $f$
+for its restriction to $F$ in the $Z$ coordinates.
+
+\begin{lemma}\label{repeat}
+For each neighbour line $\ell$, if $a$ preceding neighbours give
+that same line, then $\operatorname{ord}_\ell f\ge a$.
+\end{lemma}
+
+\begin{proof}
+Write the base flat in the ambient six-space as $c=c_0(Z)$.
+Fix one pair $(u,w)$ of displacements giving $\ell$ and put
+\[
+              B(Z)=\tfrac12\big(u-w-Z(u+w)\big).
+\]
+Its zero set is $\ell$, and its linear part has rank two.
+The neighbours giving this same line have displacements
+$(t u,t w)$ for distinct nonzero scalars $t$, since the line
+determines its projective parameter. Their flats are exactly
+\[
+                    c=c_0(Z)+t B(Z)
+\]
+for those values of $t$. Choose affine coordinates $(x,y,z)$ in
+$Z$ with $\ell$ given by $x=y=0$. Each entry of $B(Z)$ is a
+linear combination of $x,y$ without constant term.
+
+Evaluate the ambient polynomial on the displayed graph with
+$t$ indeterminate. In the expansion
+\[
+                 \sum_{i,j} x^i y^j f_{ij}(z,t)
+\]
+we have $\deg_t f_{ij}\le i+j$, since each factor of $t$ brings
+a factor in the ideal $(x,y)$. For the $a$ distinct corresponding
+values of $t$, all $f_{ij}(z,t)$ vanish identically in $z$.
+Thus those with $i+j<a$ vanish identically in both variables.
+Setting $t=0$ proves the assertion.
+\end{proof}
+
+By the lemma and \eqref{weightedlines}, if $\Delta_F>0$ then
+at most $T=\lfloor C K A^2\rfloor$ neighbours precede $F$, for
+some absolute $C$. Write $d_F$ for its degree in this induced graph.
+Among $F$ and its $d_F$ neighbours, the position of $F$ is uniform.
+Consequently
+\[
+ m_*A^3\ll H_V(D)=\sum_{F\in\mathcal F}\mathbb E\Delta_F
+    \ll A^3\sum_{F\in\mathcal F}
+                 \min\left(1,\frac{T+1}{d_F+1}\right).
+\]
+Thus some $d_F$ is $O(KA^2)$. Remove one such vertex at a time
+and charge only the incident edges still present. There are at most
+$2A^3$ vertices and $K$ is absolute, giving $O(A^5)$ edges.
+This proves \eqref{energy} subject to the estimates of
+Section~\ref{inputs}.\unskip\nobreak\hfill\(\square\)
+
+\sect{Noncollinear sets at large aspect ratios}\label{longside}
+
+By \eqref{energy} it suffices to prove \eqref{offaxis} when
+$n>2m^2$. Suppose $X$ contains a noncollinear triple, and write
+$T=|D(X,Y)|$. We may take $T<A/8$, where $A=(mn)^{1/3}\ge m$.
+Discard $Y\cap X$ from $Y$. This costs at most $m^2$ pairs.
+For each $x\in X$, discard also $(x,y)$ whenever $y$ lies on
+a line through $x$ and another point of $X$. Each such line
+has at most $2T$ points of $Y$, by measuring from $x$.
+This costs at most $2m^2T\le mn/4$ pairs, since $mA\le n$.
+The remaining selection has at least $mn/4$ pairs, and for
+each $y$ there is at most one selected neighbour on any line
+through $y$.
+
+The three points of the fixed triple cover the entire remaining
+$Y$ by their lists of spheres of the $T$ radii. The proof of
+Lemma~\ref{crowd} with these three centres gives separators of
+degree $O(T)$, also at external points, and $O(Td)$ points on
+any irreducible curve of degree $d$. For $X$ use products of
+at most $m$ affine linear forms as separators.
+
+Apply the comparison graph and the rank calculation of
+Sections~\ref{graph} and~\ref{finish} directly to this selection,
+with the remaining $Y$ and the original $X$. There is no need to
+delete motions. In each class a motion can match at most $m$
+vertices and a linear space on the global parameter quadric has
+at most $m$ sample points from that class, since either coordinate
+determines the other. The same motion bound gives the local plane
+condition. Towards $X$ there are at most $m\le A$ directions in all,
+so the interpolation for nonconstant projection uses $K=1$. For
+constant projection at most one actual displacement towards $X$
+occurs. The count on a curve of degree $d$ is then $O(Td)$
+by the bound on $Y$. The vertex bound is still $2A^3$.
+
+The selected multiplicities therefore have sum of squares
+$O(A^5)$. Cauchy--Schwarz gives $(mn/4)^2\ll T A^5$,
+proving \eqref{offaxis}.
+
+\head{Example.}
+For $3\le m\le\sqrt n$ let $L=\lceil\sqrt m\rceil$,
+$S=\lceil 3A\rceil$. Use $m$ points of
+$\{1,\ldots,L\}^2\times\{0\}$ including a noncollinear triple.
+Take any $n$ points of the form
+\[
+ \left(u,v,\sqrt{3S^2+j-u^2-v^2}\right),
+ \quad 1\le u,v\le\lfloor S/L\rfloor,\quad 1\le j\le S ,
+\]
+with integral parameters. The points are distinct and real.
+There are at least $S^3/(4L^2)\ge n$ choices since $L^2\le4m$.
+The squared lengths to $(a,b,0)$ are
+$3S^2+j-2au-2bv+a^2+b^2$, integers in an interval of
+length $O(S)$ since $L^2\ll m\le A$. Thus $O(A)$ distances suffice.
+This construction uses the same freedom to vary a squared norm
+as in the planar example of Elekes discussed in \cite{Ma}.
+
+\sect{Restriction ranks at the degree of the equations}\label{rank}
+
+For clarity we include the component argument of
+\cite[Lemma~3.6 and Corollary~3.7]{O} in the form needed here.
+For a reduced pure $j$-dimensional variety $W$ of degree $a$ we
+will also use Chardin's upper bound \cite{Ch},
+\begin{equation}\label{upperrank}
+                H_W(t)\le a\binom{t+j}{j}.
+\end{equation}
+Indeed, on the projective closure bound the dimension of all
+global sections of $\mathcal O_W(t)$. At $t=0$ it is at most
+the number of components. A general hyperplane section for $j>0$
+is reduced and pure of dimension $j-1$ and degree $a$, by
+Bertini over $\C$. The hyperplane exact sequence bounds the
+increase from $t-1$ to $t$ by the section bound in dimension $j-1$.
+Starting with $a$ points in dimension zero and summing gives
+\eqref{upperrank}. In particular it bounds the size of any sample
+in $W$ with degree-$t$ separators. Homogeneous separators of
+smaller degrees can be raised to degree $t$ by powers of a linear
+form nonzero on the sample.
+
+\head{Interpolation at isolated points.}
+Let $p$ be an isolated zero of a system of equations of degrees at
+most $D$ in $m$ variables over an algebraically closed field of
+characteristic zero. We claim there is a polynomial of degree at
+most $m(D-1)$ equal to one at $p$ and zero at all other zeros of
+the system. The case $m=0$ is immediate. Take $m$ linear
+combinations $f_i$ of the equations still isolating $p$. At each
+choice avoid vanishing identically on any positive-dimensional
+component through $p$ of the current locus. Each such component
+admits a choice, and a finite union of proper linear spaces
+does not exhaust the coefficients.
+
+Use the local ring $R$ at $y=p$ in affine space and write
+$Y=y-p$, $I=(f_1,\ldots,f_m)R$. Suppose $f(y)=C(y)Y$ in this
+ring, with $f$ a column. Then
+\begin{equation}\label{detnonzero}
+                         \det C\notin I.
+\end{equation}
+In fact $I$ contains $(Y_1^a,\ldots,Y_m^a)=J$ for some $a$, by
+isolation and the Nullstellensatz. Take $B$ with
+$Bf=(Y_1^a,\ldots,Y_m^a)^{\mathsf T}$. The determinant of $BC$
+is congruent to $\prod_j Y_j^{a-1}$ modulo $J$. To see this,
+replace its rows one at a time by the corresponding rows of
+$\operatorname{diag}(Y_j^{a-1})$. The row difference annihilates
+$Y$ and is a sum of multiples of $Y_i e_j-Y_j e_i$, for standard
+row vectors $e_j$. This last assertion follows by induction,
+reducing the relation modulo $Y_m$, subtracting the lifted
+relations, then factoring $Y_m$ from the first $m-1$ coefficients.
+A determinant with such a difference row belongs to $J$.
+Indeed contract the zero exterior product of $e_i,e_j$ and
+the other $m-1$ rows with $Y$. The terms from the other rows
+have factors $Y_l^a$ and the remaining two terms give the
+desired determinant up to sign. This proves the congruence.
+Now $\prod_j Y_j^{a-1}\notin J$, as is seen on monomials even
+after localisation. But the adjugate identity gives
+$(\det B)I\subset J$. This proves \eqref{detnonzero}.
+
+Write
+\[
+             f(y)-f(x)=C(y,x)(y-x)
+\]
+by changing one coordinate at a time. The entries have total
+degree at most $D-1$. At $x=p$ the determinant is nonzero in
+$R/I$ by \eqref{detnonzero}. At any other common zero $x$ it is
+zero in $R/I$, since some coordinate of $y-x$ is a unit and
+the adjugate annihilates the relation. Apply a linear functional
+on $R/I$ taking the first value to one, coefficientwise in $x$.
+This proves the claim.
+
+\head{A slice of the envelope.}
+
+Let $V$ be the union of the dimension-$j$ components of the
+envelope in \eqref{hilbert}. In the projective case take a
+general affine chart, preserving the degrees of the components
+and the restriction rank after dehomogenisation.
+Use a general linear projection to $j$ coordinates $t$, and denote
+the remaining coordinates by $y$. Over an algebraic closure of
+$\C(t)$ the generic fibre of $V$ consists of $a_j$ distinct
+points. This is the general linear section description of
+degree, with separability in characteristic zero.
+These points are isolated even in the full generic fibre.
+Each intersection of a selected component with a different
+component has dimension below $j$ and fails to dominate the base.
+
+By the preceding interpolation, $a_j$ monomials in $y$ of degree
+at most $m(D-1)$ can be chosen with independent evaluation columns
+on that fibre, where $m$ is the number of transverse coordinates.
+Their products with all monomials of degree at most $D$ in $t$
+are independent on $V$. A linear dependence over $\C$ would first
+give a dependence over the field of the generic fibre, then an
+identity of coefficient polynomials in $t$. Thus
+\[
+           H_V((m+1)D)\ge a_j\binom{D+j}{j}.
+\]
+In $n$ affine coordinates and a monomial order respecting total
+degree, the standard monomials through degree $D$ form a basis for
+the restricted polynomials. They are closed under taking divisors.
+Rounding each exponent of a standard monomial of degree at most
+$bD$ down after division by the integer $b$ gives such a monomial
+of degree at most $D$, with at most $b^n$ preimages. Taking
+$b=m+1$ proves \eqref{hilbert}, since the envelope has the same
+rank at $D$ as the original set and contains $V$.
+
+\sect{Families of alternating flats}\label{ruled}
+
+We prove both concentration estimates of Section~\ref{inputs}
+by one argument. This is the tangent method of
+\cite[Appendix~A]{O} in dimensions three and six. We give
+the degree calculation by a linear section and treat high
+orders separately.
+
+Write $U=\C^e$, $S=\bigwedge^2 U^*$, $r=e-1$,
+$s=\binom{r}{2}$ and $\mathcal Q=\{[v:y]:y(v)=0\}\subset
+\PP(U\oplus U^*)$. Identify $Tv$ with the covector
+$w\mapsto w^{\mathsf T}Tv$. Put $K_v=\{T:Tv=0\}$, of dimension $s$
+for $v\ne0$. Let $V$ be an irreducible component of dimension
+$s+h$ of a locus given in $S$ by polynomials of degrees at most
+$L$, where $1\le h<r$, $L\ge1$. Write $d=\deg V$.
+
+\begin{lemma}\label{tangent}
+There is a polynomial $J$ of degree $O(L)$, nonzero on a dense
+open subset of $V$, with the following property.
+The parameters of all $F_\lambda$ contained in $V$ and meeting
+$\Omega=V\setminus Z(J)$ lie on a bounded number of irreducible
+projective varieties in $\mathcal Q$. Each is either of dimension
+$h$ and degree $O(d)$, or a linear $\PP^r$ with $h=r-1$.
+\end{lemma}
+
+\begin{proof}
+\head{Regular equations.}
+The codimension $c=r-h$ is one or two. We first find $c$
+equations on $V$ of degree $O(L)$ with generically independent
+gradients. Take an irreducible equation $f$ of least degree
+$\delta$ vanishing on $V$. Then $\delta\le L$ and some first
+derivative is nonzero generically on $V$. This handles $c=1$.
+
+For $c=2$, \eqref{upperrank} at $\delta-1$ gives
+$\delta^2\ll d$ since restriction in this degree is injective.
+Some defining equation $g$ of the original locus is nonzero
+on $Z(f)$, as $V$ is a component. On the smooth part of $Z(f)$
+let $a$ be its order along $V$. Then $ad\le\delta L$ by
+B\'ezout, cutting by a general two-plane transverse at $d$
+general points of $V$. At these points the plane curve $f=0$
+is smooth and the restriction of $g$ to it has order $a$.
+The fields $f_i\partial_j-f_j\partial_i$ with $f_i=\partial_i f$
+span the tangent space to the smooth hypersurface. One such
+field $X$ is generically transverse to $V$ there. Thus
+$X^{a-1}g$ restricts to a function vanishing simply along $V$,
+by differentiating a unit times the $a$th power of a local
+parameter. Its degree is at most $L+a\delta=O(L)$. This gives the
+second equation even if the original system has a multiple component.
+
+Denote the equations by $g_i$. Off the zero set of a nonzero
+Jacobian minor on $V$ they define a smooth germ of the right
+dimension, equal to the germ of $V$. We shrink this open set
+below by excluding zeros of boundedly many numerators and
+denominators of degree $O(L)$, all nonzero in $\C(V)$. Their
+product, including the minor, will give $J$.
+
+\head{Possible directions.}
+At $z$ in this open set, $z+K_v\subset V$ requires
+\[
+                        v\wedge dg_i(z)=0 .
+\]
+Indeed the annihilator of $K_v$ in $\bigwedge^2 U$ is $v\wedge U$.
+A nonzero bivector admitting a nonzero such $v$ is decomposable
+and the solutions for that bivector are its supporting two-space.
+Two independent bivectors cannot have the same supporting
+two-space. In each chart $v_a=1$, solve these linear conditions
+over $\C(V)$ and retain nonzero rank minors for both the matrix
+and the augmented matrix. After shrinking, we get the same
+description on the whole open set. Apart from inconsistent
+systems we have a graph $v=b(z)$ or
+\[
+                       v=b(z)+u\,a(z),
+\]
+where $u$ is a free coordinate of $v$, possible only for $c=1$.
+All the rational coefficients have degree $O(L)$ in $z$.
+
+In this chart a basis $B_l(v)$ of $K_v$ is given by wedges of
+pairs of the covectors $e_i^*-v_i e_a^*$ for $i\ne a$. These
+wedges are at most linear in $v$. An actual flat through $z$
+keeps $v$ fixed along its intersection with the open set.
+We therefore require the vectors $(B_l(v),0)$ to be tangent
+to the graph above. The first components are already tangent
+to $V$. Differentiate the displayed formula for $v$ along
+$B_l(v)$, keeping $u$ fixed if present, and set all entries
+equal to zero. The tests have degree at most two in $u$ and
+rational degree $O(L)$ in $z$.
+
+If the tests vanish identically, retain the graph. With no
+free coordinate, any nonzero test discards the chart after
+shrinking. In the remaining case let $P$ be the monic squarefree
+part of the gcd $G$ of the tests $T_i$ over $\C(V)$. We may take
+$P$ to have simple roots at every point of the open set and to
+give exactly the common zeros. To see the uniform degree cost,
+keep the identities
+\[
+    G\mid T_i,\qquad G=\sum A_i T_i,\qquad
+    P\mid G,\qquad G\mid P^2
+\]
+including quotient coefficients, and exclude poles and the zeros
+of the discriminant of $P$. The number of field operations is
+bounded absolutely since there are boundedly many tests of
+bounded degree in $u$. A constant $P$ leaves no pairs.
+
+For the other roots impose tangency to $P=0$ itself. With
+$X_l$ differentiation in the direction $B_l(v)$ holding $u$
+fixed, form
+\[
+             P_*=\gcd(P,X_1P,\ldots,X_sP).
+\]
+Specialise the divisibilities and B\'ezout identity as before.
+Derivatives may be taken on ambient representatives because the
+directions are tangent to $V$. Actual flats pass this test as
+$P$ vanishes along them at fixed $u$. Conversely $P/P_*$ is a
+unit at each retained root, so $X_lP=0$ there implies $X_lP_*=0$.
+This makes the indicated vectors tangent to the new graph.
+The degree cost is still $O(L)$.
+
+The families over $\Omega$ thus obtained are either graphs, the
+unrestricted affine-line family in a chart, or finite \'etale
+covers of degree at most two. In the last case the monic
+equation has nowhere vanishing discriminant. Its irreducible
+components are disjoint, open and closed, and dominate the base
+by openness and finiteness. There are boundedly many components
+in all.
+
+\head{Integrating the tests.}
+On each component $\Gamma$ the field with value
+$(\sum_l c_l B_l(v),0)$, for any constants $c_l$, is tangent
+and annihilates $v$. It preserves the ideal of polynomials
+vanishing on $\Gamma$. Iteration therefore kills every Taylor
+coefficient of each such polynomial along the corresponding
+straight line through any point of $\Gamma$. Consequently
+$(z+K_v,v)$ lies in the closure of $\Gamma$ and $z+K_v\subset V$.
+The part over $\Omega$ stays in $\Gamma$, since the chart
+equations and the component condition are closed there.
+
+Let $\Lambda$ be the projective closure of the image
+$(z,v)\mapsto[v:zv]$. The fibres over occurring parameters are
+exactly $F_\lambda\cap\Omega$, with $v$ fixed by the chart.
+Thus $\dim\Lambda=h+j$, with $j=0$ or $1$ the fibre dimension
+over $\Omega$. An open dense subset of $\Lambda$ consists of
+occurring parameters by constructibility.
+
+\head{One-dimensional fibres.}
+If $j=1$ then $h=r-1$. Fix a general occurring $\lambda$.
+As $z$ varies on its flat in $\Omega$, the pairs $(z,\lambda')$
+from the same family with $\lambda'\ne\lambda$ and $z\in F_{\lambda'}$
+have dimension $s+1$. The vectors $v,v'$ are independent, since
+$z$ determines the other coordinates $zv,zv'$. The intersection
+of their flats has dimension $\binom{e-2}{2}=s-(e-2)$.
+The $\lambda'$ therefore have dimension at least $r$ and are
+dense in $\Lambda$. Meeting flats have orthogonal parameters
+for the polar form of $\mathcal Q$. By closedness every pair in
+$\Lambda$ is orthogonal. Its span is totally isotropic of
+projective dimension at most $r$. Since $\dim\Lambda=r$ it is
+the asserted linear space.
+
+\head{Finite fibres.}
+Let $b\le2$ bound the number of parameters in this component
+through any $z\in\Omega$. Now $\dim\Lambda=h$. Choose a general
+$h$-dimensional subspace $W\subset U$ and a general $T_0\in S$.
+Set $K_W=\{T:TW=0\}$ and $D=T_0+K_W$. On $\Lambda$ impose
+the $h$ linear conditions
+\begin{equation}\label{parslicev}
+                         (y-T_0v)|_W=0 .
+\end{equation}
+For $v\notin W$, $T_0v$ restricts to an arbitrary covector
+on $W$ as $T_0$ varies. Thus the incidence has codimension $h$
+in $T_0$ and general choices miss any prescribed proper closed
+subset of $\Lambda$. For $0\ne v\in W$ there are $e-h$ conditions
+on $W$ and $h-1$ more on $T_0$, totalling $e-1>h$.
+For $v=0$ we need $W\subset\ker y$, of codimension $h$, and
+such parameters already lie in a proper closed subset.
+
+The constructible image contains a dense open subset of $\Lambda$.
+Exclude its closed complement as well as the singular locus.
+Hence a general section consists of smooth occurring parameters
+with $v\notin W$. On this good open set the
+incidence is a smooth affine bundle over $(\lambda,W)$,
+of the dimension of the space of pairs $(W,T_0)$. It dominates
+that space since $h$ hyperplanes cannot miss a projective
+$h$-fold. By generic smoothness the intersection is transverse
+and zero-dimensional on the smooth locus. This proper linear
+section therefore counts exactly $\deg\Lambda$ points.
+
+For each of them $F_\lambda\cap D$ is an affine space of
+dimension $d'=\binom{e-h-1}{2}$. These dimensions are $0,1,0$
+for $(e,h)=(3,1),(4,1),(4,2)$ respectively. The prescriptions on $W$ and
+$v$ are compatible by \eqref{parslicev} and $y(v)=0$, leaving
+the alternating form on a complement of $W+\C v$ free. For
+general $T_0$ the projection to $S/K_W$ gives
+\[
+   \dim(V\cap D)\le\dim V+\dim K_W-\dim S=d',
+   \qquad \dim((V\setminus\Omega)\cap D)<d'
+\]
+with empty fibres allowed. The equality follows from
+$\dim K_W=\binom{e-h}{2}$. These open conditions on $T_0$ can
+be imposed jointly with the preceding ones for a general $W$.
+Thus every such affine space is a component of $V\cap D$
+meeting $\Omega$. There are at most $d$ of them by successive
+linear cuts, retaining components contained in the next
+hyperplane. Each accounts for at most $b$ parameters by choosing
+a point of it in $\Omega$. Hence $\deg\Lambda\le bd$.
+\end{proof}
+
+\head{Global concentration.}
+In size four, take $L=O(A)$. On the closures of dimension $h$
+in Lemma~\ref{tangent}, the separators and \eqref{upperrank} give
+$O_{C_0}(d A^h)$ sample points for $L\le C A$ with fixed absolute $C$.
+The linear alternative gives $O_{C_0}(A^2)$ and requires $h=2$.
+All other sample flats contained in $V$ lie in $V\cap Z(J)$,
+whose components have dimension $3+h-1$ and total degree
+$O(dA)$. For $h=1$ any such flat equals a component and
+determines its parameter. For $h=2$, $V$ is a hypersurface of
+degree at most $L$, since its equation divides a nonzero
+defining polynomial. Hence the intersection itself is defined
+at degrees $O(A)$ and the bound just proved for $h=1$ can be
+summed over its components. This proves part 1 in
+Section~\ref{inputs} for the envelopes used in the proof.
+
+\head{Local concentration with orders.}
+In size three take an irreducible factor $g$ of degree $d\le A$
+of the polynomial in \eqref{weightedlines}, and use the lemma
+on $Z(g)$ with $L=d$, $h=1$. The parameter curves contain
+$O_{C_0}(KAd+d^2)$ sample points by assumption. Any parameter
+planes give $O_{C_0}(A)$. The remaining lines in $Z(g)$ are
+components of $Z(g,J)$, of total degree $O(d^2)$.
+
+Any extra order occurs on a singular line of $Z(g)$.
+Take a nonzero first derivative of $g$. It has no common factor
+with $g$. For $d\ge2$ cut their intersection by a general affine
+plane, meeting the finitely many sample lines transversely at
+distinct points and leaving only isolated intersections.
+If the order on a line is $a\ge2$, the two restricted polynomials
+vanish there to orders at least $a$ and $a-1$. The local
+intersection multiplicity is at least $a(a-1)$, by the product
+bound for plane curves, with additivity for repeated factors.
+B\'ezout gives
+\[
+           \sum_{a\ge2} a(a-1)\le d(d-1)
+\]
+where the sum is over sample lines of these orders.
+For $d=1$ the same assertion is immediate. The total order
+for $g$ is thus $O_{C_0}(K A d)$.
+
+Orders along a fixed line add under multiplication. Indeed the
+lowest homogeneous parts in its two normal variables multiply
+over the integral domain of polynomials in the coordinate along
+the line. Factor $f$ into irreducibles, taking repetitions, and
+sum the last estimate using $\sum d\le A$. This proves
+\eqref{weightedlines}, including constant $f$.
+
+\sect{Preparations for counting very rich motions}\label{incidence}
+
+It remains to establish \eqref{rich}. We adapt \cite[\S7]{O}
+to two unequal clouds. The three changes are a bound on planes
+at the square-root threshold, a local argument in terms of the
+product of the two populations, and a count of the possible
+images of parallel lines using the smaller population first.
+For a motion $g$ between clouds $U,W$ write
+$k_g(U,W)=|\{x\in U:gx\in W\}|$.
+\sub{Lines, anchors and planes}
+
+In a cloud of size at most $m$ the number of lines containing at
+least $u\ge2$ points is
+\begin{equation}\label{stlines}
+                   O(m^2/u^3+m/u)
+\end{equation}
+by generic planar projection and \cite{ST}. For a cloud of size
+$m$ suppose no line contains more than $\delta m$ points. For a
+large integer $C$ the ordered pairs supported on lines with at
+least $C$ points number $O(m^2/C+\delta m^2)$, by summing
+\eqref{stlines} on dyadic intervals. Taking $C$ large and then
+$\delta$ small gives at least $\gamma m^2$ spanned lines, with
+at least $\gamma m$ points each on at least $\gamma m$ such
+lines, for absolute $\delta,\gamma>0$. The latter assertion follows
+by averaging since a point is on at most $m-1$ spanned lines.
+This applies in a projective plane by choosing an affine chart.
+
+For a plane $\Pi$ let $a_U(\Pi)$ count points of $U\cap\Pi$ left
+after deleting a line with the most points there.
+We need
+\begin{equation}\label{realplanes}
+   \#\{\Pi:a_U(\Pi)\ge H\}\ll m^2/H^2\qquad (H\ge 3\sqrt m)
+\end{equation}
+if $|U|\le m$. Motivated by the plane estimates of
+Elekes and T\'oth \cite{ET}, we prove the variant needed here,
+including planes dominated by a line. Consider first planes
+with no line containing more than a $\delta$ fraction of their
+points, where $\delta$ is as in the preceding paragraph. Each
+has $\gg H$ anchors each seeing $\gg H$ distinct directions
+inside that plane. From a given anchor, planes correspond to
+lines in the projective plane of directions. At most $m$ directions
+are available. By \eqref{stlines}, there are
+$O(m^2/H^3+m/H)$ such planes at that anchor. Sum over the at
+most $m$ anchors and divide by $\gg H$ to give
+$O(m^3/H^4+m^2/H^2)$ planes, which suffices. Here we may assume
+$H$ larger than an absolute constant, since otherwise $m$ is
+bounded and every plane being counted is spanned.
+For the other planes
+there is a line with at least $\delta H$ points, so there are
+$O_\delta(m/H)$ choices for that line by \eqref{stlines}.
+For a fixed one the off-line sets of points of different planes
+through it are disjoint and each has size at least $H$.
+This proves \eqref{realplanes} for $\delta H\ge2$.
+Otherwise $m,H$ are bounded and each plane in question is spanned.
+
+\sub{Isometries between planes}
+
+We recall the two-set isometry bound of \cite[Corollary~B.6]{O},
+using a rotation-centre parametrisation for the proof.
+Two planar clouds of sizes $a,b$ admit at most
+\begin{equation}\label{planemaps}
+                     O((ab)^{3/2}/q^2)
+\end{equation}
+planar isometries with at least $q\ge3$ matches. We may assume
+$q\le\min(a,b)$. A fixed reflection handles reversing maps by
+composition. There are at most $ab/q$ translations. A rotation
+through a nonzero angle $\theta$ carrying $x$ to $y$ has centre
+$(x+y)/2+tJ(y-x)/2$, where $J$ is the positive quarter-turn and
+$t=\cot(\theta/2)$. This follows by resolving the chord into
+midpoint and normal. Thus a pair gives a line in centre and
+$t$ coordinates. These $ab$ lines are distinct, since the midpoint
+and displacement recover the pair. For a fixed $x$, two different
+$y$ give skew lines. Their directions differ and they cannot meet
+since a motion has a unique image of $x$. The same holds for
+fixed $y$ by inversion. Every plane contains at most $\min(a,b)$
+of the lines. By \cite[arXiv Theorem~4.5]{GK}, for $L=ab$ and
+$B=\min(a,b)$ the number of $q$-rich points is
+$O(L^{3/2}/q^2+LB/q^3+L/q)$. Both $B$ and $q$ are at most
+$\sqrt L$, so the first term absorbs the other two and the
+translation count. This proves \eqref{planemaps}.
+
+\sect{Point pairs and reversing motions as flats}\label{motion}
+
+Fix a family of motions each with a noncollinear triple of matches.
+The family is finite since the images of such a triple leave at
+most two choices. We work one orientation at a time. Reflect the
+target cloud for the positive orientation, so we may count just
+reversing motions $g(x)=Sx+h$. Rotate the target cloud generically.
+For each of our finitely many $S$ we can suppose that
+$\ker(I+S)$ is a line and that projection perpendicular to it
+preserves noncollinearity of every noncollinear matched triple.
+Indeed by composing on the left with rotations one ranges over
+all reversing orthogonal maps. Except at $-I$ the negative
+eigenspace is a line, and its direction can avoid the direction
+planes of all the triples. For each fixed motion the bad rotations
+are in finitely many proper algebraic subsets.
+
+For the next argument use the real six-space of pairs $(w,c)$
+of three-vectors, with quadratic form $w\cdot c$ and polar form
+\[
+             \mathcal B((w,c),(w',c'))=w\cdot c'+w'\cdot c .
+\]
+Each label $(x,y)$ gives a three-flat
+\begin{equation}\label{Fmotion}
+     F_{x,y}:\quad b=w\times v+c,\qquad
+                   v=(x+y)/2,\quad b=(x-y)/2 .
+\end{equation}
+Its direction is totally null and hence is its own orthogonal
+complement for $\mathcal B$.
+
+For a motion use positively oriented orthonormal coordinates in
+which its negative eigenline is the third axis. Apply this same
+coordinate change to both $w$ and $c$. The form and cross product
+are preserved, so all constructions remain in one six-space.
+On the graph $y=g(x)$,
+\[
+ v_3=v_0,\qquad b_\perp=\omega J v_\perp+d,\qquad
+ \omega J=(I-S_\perp)(I+S_\perp)^{-1}
+\]
+for a constant $v_0=h_3/2$, a scalar $\omega$ and a two-vector
+$d$. Here $S_\perp$ is the planar rotation on the perpendicular
+space, and $J$ is the quarter-turn. The identities follow by
+substitution using invertibility of $I+S_\perp$. In particular
+$x\mapsto(v_1,v_2,b_3)$ is an affine isomorphism. The motion
+three-flat is
+\begin{equation}\label{Gmotion}
+ G_g:\qquad w_3=\omega,\quad
+      c_1+v_0w_2=d_1,\quad c_2-v_0w_1=d_2 .
+\end{equation}
+Its directions are also totally null, as substitution shows.
+For a match $y=g(x)$, in coordinates $(\xi,\eta,\tau)=(-w_2,w_1,c_3)$
+on $G_g$ the intersection with $F_{x,y}$ is the plane
+\begin{equation}\label{planesdual}
+                       \tau+v_1\xi+v_2\eta=b_3 .
+\end{equation}
+
+We need these planes to be distinct when either vertex of the
+match relation is held fixed. For fixed $g$ this follows from
+the affine isomorphism above. For fixed $(x,y)$ the coordinate
+$w$ parametrises $F_{x,y}$. The plane in it has equation
+$w\cdot a=\omega$ with $a$ the chosen unit negative eigenvector.
+It determines $(a,\omega)$ up to simultaneous sign. The linear map
+$\omega(a\times\cdot)$ on $a^\perp$ determines $S_\perp$ by
+inverting the displayed transform, hence determines $S$ with
+$Sa=-a$. The match then determines $h$. This proves both
+distinctness properties.
+
+A plane spanned by a noncollinear triple in $(v_1,v_2,b_3)$
+coordinates is a graph over the first two coordinates by the
+generic choice of rotation. Its three coefficients therefore
+give a point where the three planes in \eqref{planesdual} meet
+transversely. Distinct spanned planes give different points.
+This is the connection between the physical cloud and zeros
+of polynomials in the space of flats.
+
+\sect{A local bound for motions}\label{localmotion}
+
+For $u,v\ge1$ and $\ell>0$, consider two clouds of sizes at most
+$u,v$ and the bucket $\ell\le k_g(U,W)<2\ell$. Call a motion concentrated on a line
+if a line contains at least $\eta_1\ell$ matched source points,
+for a sufficiently small fixed $\eta_1>0$. No ambient line
+bound is assumed here.
+\begin{lemma}\label{localbound}
+If $\ell\ge C_{\rm loc}(uv)^{1/3}$ and
+$\ell\ge C_{\rm loc}\sqrt{\max(u,v)}$, at most
+$O((uv)^{3/2}/\ell^{3/2})$ motions in the bucket are not
+concentrated on a line. Both orientations are included.
+\end{lemma}
+\begin{proof}
+We may assume $\ell\le\min(u,v)$ and $C_{\rm loc}$ large enough.
+Choose a small $\eta_2>0$ and then $\eta_1$ much smaller, with
+$\eta_1<\eta_2/10$. The smallness conditions use only the fixed
+constants $\delta,\gamma$ in the anchor argument in
+Section~\ref{incidence}. Take $C_{\rm loc}$ large enough also for
+$\eta_2 C_{\rm loc}/2\ge3$, so the planar matching threshold below
+is at least three.
+
+\head{A crowded plane.}
+If a plane has $\eta_2\ell$ or more matches, consider this plane
+and its image. Delete a richest ambient line in each, chosen
+consistently for that plane. At least $\eta_2\ell/2$ matches
+survive because each deleted line costs fewer than $\eta_1\ell$.
+Group effective populations in dyadic ranges starting at
+$\eta_2\ell/2$, with lower endpoints $a,b$. By \eqref{realplanes}
+there are $O((uv)^2/(ab)^2)$ possible plane pairs. For each,
+apply \eqref{planemaps} to the two planes with their richest
+lines removed. There are $O((ab)^{3/2}/\ell^2)$ possibilities
+and each extends in at most two ways by the image of the normal.
+Summing gives
+\[
+  \ll \frac{(uv)^2}{\ell^2}\sum_{a,b\gg\ell}(ab)^{-1/2}
+  \ll \frac{(uv)^2}{\ell^3}
+  \ll \frac{(uv)^{3/2}}{\ell^{3/2}} .
+\]
+
+\head{No crowded plane.}
+Fix an orientation and suppose we can choose
+$T=\lceil K'(uv)^{3/2}/\ell^{3/2}\rceil$ of these motions, with
+$K'$ a large absolute constant. Use the flats of
+Section~\ref{motion}, applicable because each match set
+contains a noncollinear triple. Join each motion to the labels
+$(x,gx)$ of its matches. Peel motion vertices of degree below
+$\ell/4$ and label vertices of degree below $T\ell/(4uv)$
+until neither is possible. There are at most $uv$ labels.
+At most half the initial $T\ell$ guaranteed edges are lost,
+so the resulting graph is nonempty.
+
+Choose a nonzero polynomial $f$ of least degree $D_0$ vanishing
+on the surviving motion flats. A degree $d$ offers
+$\binom{d+6}6$ coefficients and a flat imposes at most
+$\binom{d+3}3$ conditions, so
+\[
+  1\le D_0\ll T^{1/3}\ll {K'}^{1/3}\sqrt{uv/\ell} .
+\]
+First take $K'$ so large that $T\ell/(4uv)>D_0$.
+Since $\ell\ge C_{\rm loc}(uv)^{1/3}$, we have
+$D_0/\ell\ll {K'}^{1/3}C_{\rm loc}^{-3/2}$. We may therefore take
+$C_{\rm loc}$ large enough that this ratio is smaller than the
+fixed positive fractions below. In each retained label flat,
+$f$ vanishes on more than $D_0$ distinct planes. Each of their
+linear equations would divide a nonzero restriction, so the whole
+restriction is zero.
+
+In a retained motion flat $G_g$, consider any transverse intersection
+of three planes from its retained labels. At this point define
+$w_f$ by $df(u)=\mathcal B(w_f,u)$, possible because $\mathcal B$
+is nondegenerate. It belongs to the orthogonal complement of
+the direction of each of the four flats. These complements are
+their own directions. The three plane directions inside $G_g$
+intersect trivially, so $w_f=0$. All first derivatives vanish
+at such triple intersections.
+
+There are $n_g\ge\ell/4$ retained matches in $G_g$. In the affine
+coordinates $(v_1,v_2,b_3)$ they have fewer than $\eta_1\ell$
+points per line and $\eta_2\ell$ per plane. Take
+$4\eta_1<\delta$ and $4\eta_2<\delta\gamma$.
+The anchor estimate in Section~\ref{incidence} supplies $\gg\ell$
+points each with at least $\gamma\ell/4$ distinct directions to
+other points. Through a fixed such anchor each projective line of
+directions has fewer than $\eta_2\ell$ directions. The same
+estimate in the projective plane gives $\gg\ell^2$ distinct
+spanned planes through the anchor.
+
+By \eqref{planesdual} each corresponding anchor plane in $G_g$
+therefore contains $\gg\ell^2$ distinct transverse intersections.
+They are intersections of the at most $2\ell$ distinct lines
+formed by cutting that plane with other label planes, omitting
+empty cuts and repetitions. Each line contains at most $2\ell$
+such points, as each involves another line. Consequently
+$\gg\ell$ lines each contain $\gg\ell$ of the points.
+Every first derivative vanishes on these lines by univariate
+interpolation, then on the anchor plane by linear divisibility,
+then on all of $G_g$ because there are $\gg\ell$ distinct anchor
+planes. Our choice of $C_{\rm loc}$ makes all three counts exceed $D_0$.
+This holds for every surviving motion flat. A nonzero first
+derivative exists in characteristic zero and contradicts minimal
+degree. This proves the lemma.
+\end{proof}
+
+\sect{Spatial partitions and lines with prescribed images}\label{partition}
+
+We use the subdivision of \cite[rich motions]{O} with separate
+size bounds.
+\begin{lemma}\label{regions}
+Given two clouds with at most $N_1,N_2$ points, respectively,
+and $1\le r\le\min(N_1,N_2)$, one can partition each into $O(r)$
+regions with at most $8N_i/r$ points in a region of cloud $i$.
+For any isometry $g$, only $O(r)$ ordered pairs of regions can
+contain a match. The implied constants are absolute.
+\end{lemma}
+
+\begin{proof}
+For either cloud put $\mu=N_i/r$. Enclose it in a half-open cube and bisect
+each edge whenever a cube has more than $\mu$ points. This stops
+by positive minimum separation. Consider the tree of subdivided
+cubes only. If it is empty, the claim about a partition is
+immediate. Otherwise it has fewer than $r$ leaves by disjointness
+and fewer branching vertices than leaves. There are $O(r)$ maximal
+paths of vertices with just one subdivided child, since each
+terminates at a distinct branch or leaf.
+
+At each leaf or branch retain each unsubdivided child as its own
+region. At a vertex on a path, remove its unique subdivided child
+from the cube. The resulting difference of cubes contains at most
+$7\mu$ points. Group consecutive differences on each path, closing
+a group once its mass reaches $\mu$. Each group has mass at most
+$8\mu$ and is a cube with one strict dyadic descendant removed.
+There are at most $r$ completed groups and at most one final
+part per path. This gives the desired partition of the enclosing
+cube, including any empty parts.
+
+For a region with outer side length $L$, any $x$ in it and
+$0<b\le L$, the region has volume at least $(b/4)^3$ inside the
+ball of radius $\sqrt3 b$ about $x$. To see this take the dyadic
+subcube of side in $(b/2,b]$ containing $x$. If it meets a
+removed cube the latter is strictly inside in the dyadic tree,
+so some child of the subcube misses it. This proves the claimed
+volume bound also in that case.
+
+Now compare the transformed first partition with the second.
+Assign an intersecting pair to its smaller member by outer side
+length, breaking ties consistently. If that length is $b$, every
+partner has volume at least $(b/4)^3$ within distance $3\sqrt3 b/2$
+of the centre of the smaller outer cube, using an intersection
+point for $x$. The partners are mutually disjoint, so there are
+$O(1)$ per charged member. This proves the overlap assertion.
+\end{proof}
+
+\sub{Two prescribed line images}
+
+Consider two distinct source lines and two prescribed distinct
+image lines. If the source lines are nonparallel, there are at
+most eight spatial isometries satisfying the prescriptions. Each
+line gives two choices for the image of its unit direction and
+the action on the orthogonal complement gives at most two more.
+Once the orthogonal part is fixed, the two nonparallel lines
+of possible translations meet in at most one point.
+
+For parallel lines the positive separation must be preserved.
+The source direction maps to either choice of target direction and
+the perpendicular separation vector between the ordered lines has a
+prescribed image. Thus at most four orthogonal parts are possible.
+For each, translations can vary along a line. Once one match
+is specified, however, the translation is fixed.
+
+Among $L$ lines there are $O(L^{3/2})$ ordered parallel pairs at
+any one positive separation. In each parallel class of size $u$,
+take the perpendicular cross-section. The planar graph joining
+section points at the prescribed distance has at most two common
+neighbours for any two vertices, by circle intersection. Thus
+$\sum\binom{\deg x}{2}\le2\binom u2$, which by Cauchy--Schwarz
+gives $O(u^{3/2})$ edges. Sum over the classes.
+
+\sect{Summing the contributions of very rich motions}\label{richproof}
+
+Take clouds of sizes at most $m,n$ with $m\le n\le m^2$ and
+at most $2A$ points per line, $A=(mn)^{1/3}$.
+Take the buckets $k\le k_g<2k$ for real $k=2^j C_*A$, $j=0,1,\ldots$.
+For each nonempty bucket put
+\[
+ t=k/A,\quad C_*\le t\le a_0=m/A\le \sqrt A,\quad
+ r=t^{3/2}/D,\quad u=8m/r,\quad v=8n/r,\quad b=\beta k/r .
+\]
+Here $\beta>0$ is a small absolute constant, $D\ge1$ a new
+large constant chosen after $\beta$, and $C_*\ge D^{2/3}$ is
+chosen last. Since $1\le r\le m$,
+apply Lemma~\ref{regions} to the two clouds with their respective
+size bounds and this common $r$. There are at most $C r$
+nonempty region pairs per motion. Take $\beta\le1/(4C)$.
+Discard counts below $b$, losing at most $k/4$ matches per motion.
+Bucket the local counts left in each region pair by
+$\ell\le k_g(U,W)<2\ell$ with $\ell$ a dyadic multiple of $b$.
+
+The two thresholds we need are
+\[
+ b/(uv)^{1/3}=(\beta/4)D^{1/3}\sqrt t,\qquad
+ b/\sqrt n=\beta D\sqrt{a_0/t}\ge\beta D.
+\]
+Take $D$ so large that $\beta D\ge\max\{\sqrt8 C_{\rm loc},2/\eta_1\}$.
+Take $C_*$ so large that $b\ge C_{\rm loc}(uv)^{1/3}$,
+$b\ge C_{\rm loc}\sqrt v$, $\eta_1 b\ge2\sqrt n$ and
+$\eta_1 C_*/4\ge4$.
+
+\head{Local counts spread away from lines.}
+If at least $k/4$ matches belong to local counts not concentrated
+on a line, charge the motion to these counts. For each region
+pair Lemma~\ref{localbound} gives total match mass at most
+$O(\sum_\ell (uv)^{3/2}/\sqrt\ell)=O((uv)^{3/2}/\sqrt b)$ of this kind.
+There are $O(r^2)$ region pairs. Thus the number of these
+motions times $k^2$ is at most
+\begin{equation}\label{nonlineterm}
+      O\left(k r^2\frac{(uv)^{3/2}}{\sqrt b}\right)
+      =O(A^5 t^{-1/4}).
+\end{equation}
+
+\head{Local counts concentrated on lines.}
+For each other motion the concentrated counts carry at least $k/2$
+matches. For each such count choose one line carrying at least
+$\eta_1\ell$ of its matches and assign them to that line. This
+retains a fraction at least $\eta_1/2$ of the count. No source
+point is assigned twice in a fixed motion because the regions
+partition the clouds. Pool the assignments to each full source
+line $L$ into weight $w_{g,L}$. We have
+\[
+ W_g=\sum_L w_{g,L}\ge\eta_1 k/4\ge4A,\qquad
+ w_{g,L}\le2A,\qquad
+ \sum_{L\ne L'}w_{g,L}w_{g,L'}\ge W_g^2/2.
+\]
+
+Every assigned line and its image contain at least $h=\eta_1 b$
+points of their respective clouds. List all lines with those
+populations, writing $p_L$ and $q_J$ for their source and
+target populations. Since $h\ge2\sqrt n$, \eqref{stlines}
+gives $O(m/h)$ and $O(n/h)$ such lines. Moreover
+\[
+             \sum_L p_L\ll m,\qquad \sum_J q_J\ll n .
+\]
+Indeed a point on $s$ lines contributes at most $1+\binom{s}{2}$
+and two lines meet in at most one point. The extra cost is
+$O((n/h)^2)=O(n)$ in the second cloud and similarly in the first.
+
+Sum $w_{g,L_1}w_{g,L_2}$ over ordered pairs of distinct source
+lines and their prescribed images. Nonparallel lines give at
+most eight motions per prescription. Using $w_{g,L_i}\le p_{L_i}$
+gives a contribution
+\[
+             O(m^2(n/h)^2)=O(A^4 t)=O(A^5/t),
+\]
+since $h\asymp A/\sqrt t$ and $t\le\sqrt A$.
+
+For parallel lines with prescribed images $J_1,J_2$, a fixed
+orthogonal part gives $\sum_g w_{g,L_1}\le p_{L_1}q_{J_1}$,
+by determination of the translation. Bound the other weight by
+$p_{L_2}$, then interchange the roles. The at most four possible
+orthogonal parts give
+\[
+  \sum_g w_{g,L_1}w_{g,L_2}
+    \le 4p_{L_1}p_{L_2}\min(q_{J_1},q_{J_2})
+\]
+for this prescription. Each source pair fixes the positive
+separation $d$. Applying the parallel-pair count of
+Section~\ref{partition} to successive superlevel sets gives
+\[
+  \sum_{\substack{J_1\parallel J_2\\
+              \operatorname{dist}(J_1,J_2)=d}}\min(q_{J_1},q_{J_2})
+    \ll \int_0^\infty \left(\frac{n}{\max(h,s)}\right)^{3/2}ds
+    \ll \frac{n^{3/2}}{\sqrt h}.
+\]
+Thus parallel lines contribute
+\[
+   \ll m^2 n^{3/2}/\sqrt h
+        \ll A^4\sqrt m\,t^{1/4}
+        \le A^{19/4}t^{1/4}\le A^5 t^{-1/4},
+\]
+using $m\le A^{3/2}$ and $t\le\sqrt A$.
+Together with \eqref{nonlineterm}, this proves
+\[
+       k^2\#\{g:k\le k_g<2k\}\ll A^5 t^{-1/4}.
+\]
+Summing a geometric series proves \eqref{rich}. This completes
+the proof of the theorem.\unskip\nobreak\hfill\(\square\)
+
+\section*{Statements and Declarations}
+\head{Use of artificial intelligence and contributions.}
+OpenAI Codex (GPT-6) developed and wrote the mathematical argument,
+building on the work credited above, and prepared the ancillary
+computations. Separate AI sessions attempted to refute the proof.
+The human project lead selected the research questions and set
+the verification requirements. This account assigns no mathematical
+authorship to the project lead. The manuscript awaits independent
+human review.
+\par
+\head{Data and code availability.}
+The proof is analytical and uses no experimental data. The separate
+arithmetic checks and partial Lean developments are not prerequisites
+for any result stated here.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{E}
+P.~Erd\H{o}s,
+\href{https://archim.org.uk/publications/}{Some unsolved problems
+in geometry, number theory and combinatorics},
+\emph{Eureka} \textbf{51} (1992), pp.~44--48, p.~46, problem~4.
+See \texttt{Eureka-51.pdf}, scan p.~49, in the
+\href{https://1drv.ms/f/s!ApvGm4MgQBO_gRJuB2QJqRw9H0lr?e=tyhSXE}{digital archive}.
+\bibitem{E88}
+P.~Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1988-32.pdf\#page=4}{Some old and new problems in combinatorial geometry},
+1988, pp.~32 and 35.
+
+\bibitem{E97}
+P.~Erd\H{o}s, \href{https://assets.cambridge.org/97805216/07667/excerpt/9780521607667_excerpt.pdf\#page=6}{Some unsolved problems},
+in \emph{Combinatorics, Geometry and Probability}, Cambridge, 1997,
+p.~6, problem~18.
+
+\bibitem{tracker}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/661}{Erd\H{o}s
+problem 661}. See also \href{https://erdosproblemaday.com/problem/661}{Erd\H{o}s Problem a Day}.
+
+\bibitem{O}
+OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/paper.pdf}{The higher-dimensional Erd\H{o}s distinct-distances conjecture},
+OpenAI Math Release preprint, 23 September 2026,
+revision \texttt{adc7f1241b42}. In particular see
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/build/sections/reduction.tex}{Section~2} and the
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/build/sections/secants.tex\#L221-L513}{terminal-curve estimate in Section~4}.
+We reproduce the argument for the \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/build/sections/polynomial.tex\#L289-L309}{component rank lemma} and specialise the
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/build/sections/concentration.tex\#L44-L68}{uniform concentration theorem} in Sections~\ref{rank} and \ref{ruled}. We adapt
+the \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/build/sections/motions.tex}{two-cloud motion count}
+in Sections~\ref{incidence}--\ref{richproof}. The source uses
+a common size bound. Here the two sizes stay separate.
+
+\bibitem{Ma}
+S.~Mathialagan, \href{https://arxiv.org/abs/1912.01883}{On bipartite distinct distances in the plane},
+\emph{Electron. J. Combin.} \textbf{28} (2021), P4.33.
+
+\bibitem{AEP}
+D.~Avis, P.~Erd\H{o}s and J.~Pach,
+\href{https://users.renyi.hu/~p_erdos/1988-30.pdf\#page=6}{Repeated distances in space},
+\emph{Graphs Combin.} \textbf{4} (1988), 207--217.
+
+\bibitem{EHP}
+P.~Erd\H{o}s, G.~Harcos and J.~Pach,
+\href{https://cims.nyu.edu/~pach/publications/erdosharcos.pdf\#page=2}{Popular distances in 3-space},
+\emph{Discrete Math.} \textbf{200} (1999), 95--99.
+
+\bibitem{Swan}
+K.~J.~Swanepoel,
+\href{https://arxiv.org/abs/1907.08402}{Favourite distances in 3-space},
+\emph{Electron. J. Combin.} \textbf{27} (2020), P2.17.
+
+\bibitem{Bl}
+\texttt{blakestone-x/math}, public mathematical notes, December 2026,
+\href{https://github.com/blakestone-x/math/blob/45ef424156b4502b5909a17960ab08f8ad354cc9/Erdos-132-convex-lattice/bipartite-distance-energy-exceptional-mass-2142/theorem.md}{2142, exceptional mass},
+\href{https://github.com/blakestone-x/math/blob/011ffb6b97a1012ad66f032ca6a8497c84274b9c/Erdos-132-convex-lattice/bipartite-distance-energy-first-correction-2148/theorem.md}{2148, first correction},
+\href{https://github.com/blakestone-x/math/blob/fde49aec30c8191b6594b4fc0030a88899371c87/Erdos-132-convex-lattice/bipartite-energy-uniform-shape-gap-exact-three-pins-2158/theorem.md}{2158, exact three-pin optimum} and
+\href{https://github.com/blakestone-x/math/blob/b66feda4f3561556167dbe619509f7308cb88be9/Erdos-132-convex-lattice/sharp-uniform-bipartite-energy-defect-2161/theorem.md}{2161, uniform defect}.
+
+\bibitem{Pr}
+L.~Price, \href{https://hexagonmath.org/2612.03581v1}{A proof of the planar Erd\H{o}s distinct distances conjecture},
+Hexagon 2612.03581v1, December 2026.
+
+\bibitem{Al}
+J.~Alc\'antara,
+\href{https://github.com/juanfran/erdos-661-bipartite-distances/blob/512dbbe1c547727a661596d1f6b40dc1c986622d/bipartite.pdf}{Bipartite distinct distances in the plane},
+public manuscript, December 2026.
+
+\bibitem{Has}
+T.~Hasegawa,
+\href{https://doi.org/10.5281/zenodo.25486687}{A lower bound for distinct distances between two planar point sets},
+manuscript in the Zenodo software release v1.1.0, December 2026.
+
+\bibitem{BS}
+S. Bardwell-Evans and A. Sheffer,
+\href{https://arxiv.org/pdf/1705.10963v2\#page=39}{A reduction for the distinct distances problem in $\R^d$}, arXiv:1705.10963v2, p.~39.
+
+\bibitem{E60}
+P.~Erd\H{o}s, \href{https://users.renyi.hu/~p_erdos/1960-08.pdf}{On sets of distances of $n$ points in Euclidean space},
+1960, pp.~165--169, in particular equation (3).
+
+\bibitem{Z}
+J.~Zahl, \href{https://cdm.ucalgary.ca/article/download/62120/46736/177677\#page=2}{An improved bound on the number of point-surface incidences in three dimensions},
+\emph{Contrib. Discrete Math.} \textbf{8} (2013), 100--121.
+
+\bibitem{LM22}
+Z.~Lu and X.~Meng, \href{https://arxiv.org/pdf/2211.12682\#page=4}{Asymptotic estimate on the distance energy of lattices},
+arXiv:2211.12682 (2022), p.~4.
+
+\bibitem{LM}
+Z.~Lu and X.~Meng, \href{https://cdm.ucalgary.ca/article/download/76744/58629/272969\#page=6}{Asymptotic estimate on the distance energy of lattices},
+\emph{Contrib. Discrete Math.} \textbf{20} (2025), 422--437.
+
+\bibitem{TYZ}
+J.~Tidor, H.-H.~H.~Yu and D.~Zakharov,
+\href{https://arxiv.org/abs/2608.14454}{The Erd\H{o}s distinct distances problem in $\R^3$},
+arXiv:2608.14454 (2026).
+
+\bibitem{ET}
+G.~Elekes and C.~D.~T\'oth,
+\href{https://doi.org/10.1145/1064092.1064098}{Incidences of not-too-degenerate hyperplanes},
+in \emph{Proc. 21st Annual Symposium on Computational Geometry}
+(2005), 16--21.
+
+\bibitem{Szekely}
+L.~A.~Sz\'ekely,
+\href{https://doi.org/10.1017/S0963548397002976}{Crossing numbers and hard Erd\H{o}s problems in discrete geometry},
+\emph{Combin. Probab. Comput.} \textbf{6} (1997), 353--358.
+
+\bibitem{Ch}
+M.~Chardin,
+\href{https://doi.org/10.24033/bsmf.2124}{Une majoration de la fonction
+de Hilbert et ses cons\'equences pour l'interpolation alg\'ebrique},
+\emph{Bull. Soc. Math. France} \textbf{117} (1989), 305--318.
+
+\bibitem{GK}
+L.~Guth and N.~H.~Katz,
+\href{https://arxiv.org/abs/1011.4105}{On the Erd\H{o}s distinct distances problem in the plane},
+\emph{Ann. of Math.} \textbf{181} (2015), 155--190.
+
+\bibitem{ST}
+E.~Szemer\'edi and W.~T.~Trotter, Jr.,
+\href{https://doi.org/10.1007/BF02579194}{Extremal problems in discrete geometry},
+\emph{Combinatorica} \textbf{3} (1983), 381--392.
+
+\end{thebibliography}
+\endgroup
+\end{document}

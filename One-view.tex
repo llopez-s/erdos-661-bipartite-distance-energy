@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\definecolor{navy}{HTML}{183447}
+\definecolor{teal}{HTML}{006F71}
+\definecolor{dim}{HTML}{57727E}
+\hypersetup{bookmarksnumbered=true,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={Restriction rank from one moving projection},
+ pdfsubject={An alternative argument for the global rank estimate},
+ pdfauthor={Research manuscript, AI-generated}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\makeatletter
+\def\ps@paper{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\color{dim}\sffamily\footnotesize DISTANCE ENERGY / TECHNICAL SUPPLEMENT\hfil 23 DECEMBER 2026}
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\color{dim}\sffamily\footnotesize Discrete geometry\hfil Alternative proof\hfil \textbf{\thepage}}
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section[#1]{\color{navy}\sffamily\large #1}}
+\newcommand{\head}[1]{\par\smallskip{\color{teal}\sffamily\bfseries #1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\im}{\operatorname{im}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\sub}[1]{\subsection[#1]{\color{teal}\sffamily\normalsize #1}}
+\newtheorem{cor}[lemma]{Corollary}
+\newtheorem{claim}[lemma]{Claim}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\newcommand{\HHil}{\mathsf H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\AAff}{\mathbb A}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\view}{\pi_{\zz}}
+\begin{document}
+{\color{navy}\sffamily\bfseries\LARGE Restriction rank from one moving projection\par}
+\medskip
+{\color{teal}\sffamily\small Supplement for independent review \enspace / \enspace 23 December 2026\par}
+\bigskip
+
+\textbf{Purpose.}
+We reduce the global rank estimate for the three-flats of
+Bardwell-Evans and Sheffer \cite{BS} to a problem about moving
+points in three variables. The observer coordinates enter the
+coefficient field. Differentiating with respect to the observer
+recovers the data that a single projection conceals. A free
+direction forces a pairwise orthogonal family. In the other cases
+a projection with empty centre on the parameter variety gives the
+degree bound. The argument below concerns the global step only.
+
+\sect{The assertion}
+
+Use the bilinear dot and cross products, including over $\C$.
+For a subset $T$ of affine space write $\HHil_T(t)$ for the
+dimension of the restrictions to $T$ of polynomials of total
+degree at most $t$. Degree of a variety means degree of the
+projective closure. Fix a positive integer $D$ and real
+$K,M\ge1$. Let $S$ be a finite set of distinct pairs $(u,v)$
+in $\C^3\times\C^3$. Assume the following conditions.
+\begin{enumerate}
+\item $|S|\le MD^3$.
+\item Every $S'\subset S$ satisfying
+$(u-u')\cdot(v-v')=0$ for every two members of $S'$
+has size at most $MD^2$.
+\item Each member of $S$ has a separator on $S$ of degree
+at most $KD$, a polynomial in the six coordinates that is nonzero
+there and vanishes on all other members.
+\end{enumerate}
+For an observer $\zz=(z_1,z_2,z_3)$ put
+\[
+  \view(u,v)=v-\zz\times u,\qquad
+  F_{u,v}=\{(\zz,x):x=\view(u,v)\},\qquad
+  \mathcal F=\bigcup_{(u,v)\in S}F_{u,v}.
+\]
+\begin{theorem}
+For $\zz$ in a nonempty Zariski open subset of $\C^3$,
+\begin{equation}\label{main}
+  |S|\ll (M+K^2)\,\HHil_{\view(S)}(D).
+\end{equation}
+Consequently
+\begin{equation}\label{target}
+  |S|D^3\ll (M+K^2)\,\HHil_{\mathcal F}(D).
+\end{equation}
+Both implied constants are absolute. For real data the same
+conclusions hold over $\R$, with a real observer.
+\end{theorem}
+
+For endpoint pairs $(p,q)$ use
+$u=(p+q)/2$, $v=(p-q)/2$. The orthogonality condition becomes
+$|p-p'|^2=|q-q'|^2$ for real points. Products of endpoint
+separators give the required polynomials by linear substitution.
+In particular $K=56$, $M=2$ suffice under the hypotheses
+of the remaining global rank estimate in the local Lean development.
+
+\sect{Two algebraic estimates}
+
+We work over algebraically closed fields of characteristic zero.
+We use the Nullstellensatz, homogeneous linear Noether normalisation,
+the degree of a general linear section and B\'ezout's inequality
+with multiplicities. We give details of the Hilbert estimates to
+make the degree losses explicit.
+
+\head{An upper estimate by jets.}
+For an irreducible affine variety $W$ of dimension $h$ and degree
+$a$, Chardin's bound \cite{Ch} is
+\begin{equation}\label{upper}
+               \HHil_W(t)\le a\binom{t+h}{h}.
+\end{equation}
+Here is a proof in the form useful below. The homogeneous coordinate
+domain of the projective closure is finite of rank $a$ over a
+polynomial ring on $h+1$ general linear forms. The rank follows
+also by comparing leading coefficients of the Hilbert polynomials.
+Choose a homogeneous basis over the fraction field from homogeneous
+module generators. Clear a single nonzero homogeneous denominator
+for the coordinates of the generators and of all products of basis
+elements. Thus the coordinates of any element of degree $n$ have
+that denominator and numerators of degree at most $n+C$, with $C$
+fixed. Indeed, expand a homogeneous element in the homogeneous
+generators using coefficients of complementary degrees.
+Dehomogenise on the base at the first linear form and translate
+so that the denominator is a unit at the origin.
+
+The terms of degrees at most $t$ in the power series of all $a$
+coordinates determine a homogeneous element of degree $t$. Otherwise
+a nonzero element would have all coordinates of order at least
+$t+1$. The multiplication table is regular at the origin, so the
+coordinates of its $q$th power would have order at least $q(t+1)$.
+For $q>C$ this exceeds $qt+C$, forcing the numerators to vanish.
+Dehomogenisation detects a homogeneous numerator of prescribed
+degree, and the coordinate ring is a domain. This proves \eqref{upper}.
+
+\head{A lower estimate at the defining degree.}
+If $Y$ is the common zero set of all polynomials of degree at
+most $D$ vanishing on a finite sample $T$ in three variables, let
+$a_h$ be the sum of degrees of its dimension-$h$ components.
+Then
+\begin{equation}\label{lower}
+               a_h\binom{D+h}{h}\le(4-h)^3\HHil_T(D)
+               \qquad(0\le h\le3).
+\end{equation}
+We recall the argument of \cite{O}. An isolated zero $p$ of
+equations of degrees at most $D$ in $m$ variables has a separator
+of degree at most $m(D-1)$ among all their common zeros. For $m>0$
+choose $m$ linear combinations $f_i$ still isolating $p$ by
+successively avoiding all positive-dimensional components through
+$p$. In the local ring at $y=p$, write $Y'=y-p$, $I=(f_i)$ and
+$f=C(y)Y'$. For some integer $l\ge1$ we have
+$J=((Y'_1)^l,\dots,(Y'_m)^l)\subset I$. Choose a matrix $B$ with
+$Bf=((Y'_i)^l)_i$.
+
+Then $\det(BC)\equiv\prod_i(Y'_i)^{l-1}\pmod J$.
+Indeed replace the rows of $BC$ by those of
+$\operatorname{diag}((Y'_i)^{l-1})$ in turn. Each row difference
+is a combination of $Y'_i e_j-Y'_j e_i$ since it annihilates $Y'$.
+This syzygy statement follows by reduction modulo the last variable,
+induction and division by that variable. For such a row the
+determinant belongs to $J$ by contracting the zero exterior product
+of $e_i,e_j$ and the other rows with $Y'$. Each of the latter
+rows evaluates on $Y'$ into $J$. The displayed product is nonzero
+modulo $J$, and $(\det B)I\subset J$ by the adjugate identity.
+Thus $\det C\notin I$.
+
+Take the matrix $C$ above by specialising at $x=p$ the coordinate
+divided differences
+$f(y)-f(x)=C(y,x)(y-x)$. For any other common zero $x$,
+some entry of $y-x$ is a unit, so $\det C(y,x)=0$ modulo $I$.
+Applying a linear functional of the local quotient nonzero on
+$\det C(y,p)$ gives the asserted separator. The case $m=0$ uses
+the constant one.
+
+Now project to $h$ general coordinates, denoted by $t$. Over the
+algebraic closure of their function field the $a_h$ points from
+the selected components are distinct and isolated in the full
+generic fibre. Intersections with other components have smaller
+dimension and do not dominate the base. Put $m=3-h$. By the
+separator assertion, $a_h$ monomials in the other variables of
+degree at most $m(D-1)$ have independent evaluation vectors on
+those points. Their products with the monomials of degree at most
+$D$ in $t$ are independent on $Y$, by first passing to this
+function field. For any affine set in $n$ variables,
+\[
+                 \HHil(bD)\le b^n\HHil(D)\qquad(b\in\mathbb Z_{>0}).
+\]
+Indeed the standard monomials for a degree-compatible term order
+form a divisor-closed basis, and rounding each exponent down after
+division by $b$ has fibres of size at most $b^n$. Take $b=m+1$ and
+use $\HHil_Y(D)=\HHil_T(D)$ to get \eqref{lower}.
+
+\sect{Lifting the moving sample}
+
+Henceforth $\zz$ is a triple of indeterminates and
+$\KK=\overline{\C(z_1,z_2,z_3)}$. The coefficient derivations
+$\partial_j=\partial/\partial z_j$ extend uniquely to $\KK$ by
+separability. Degree in $x$ will always ignore the coefficients
+in $\KK$. Put $T=\view(S)\subset\KK^3$. Its members are distinct
+since two identical affine functions of $\zz$ determine identical
+pairs. The main advantage of three variables is the following
+dichotomy.
+
+\begin{lemma}\label{lift}
+Let $V\subset\AAff^3_{\KK}$ be an irreducible component of a
+zero set defined in degrees at most $L$, of dimension $h=1$ or $2$
+and degree $d$. For $h=2$ take $L=d$, using its own irreducible
+equation. There is a polynomial $J(x)$ of degree $O(L)$, nonzero
+on a dense open part of $V$, with the following property.
+All members of $S$ whose images lie in $V\setminus Z(J)$
+are covered by at most two varieties over $\C$ of dimension $h$
+and degree at most $2d$ each, or they form one family satisfying
+condition 2 of the theorem.
+The latter alternative is needed only for a surface.
+\end{lemma}
+
+\begin{proof}
+\head{Equations.}
+For a surface take its equation. For a curve we first choose two
+equations $f,g$ on $V$ of degrees $O(L)$ with generically
+independent gradients, as in the tangent method of \cite{O}.
+Take $f$ of least positive degree $\delta$ in the vanishing
+ideal of $V$. It is irreducible and generically smooth along $V$,
+by minimality and characteristic zero. Also $\delta\le L$. By
+\eqref{upper} at $\delta-1$,
+$\binom{\delta+2}{3}\le d\delta$, so $\delta^2\le6d$.
+Some original equation $g_0$ of degree at most $L$ does not
+vanish identically on $Z(f)$, since $V$ is a component.
+If its order along $V$ on that surface is $a$, then
+$ad\le\delta L$ by B\'ezout, or by cutting with a general
+plane transverse to $V$. The fields
+$f_{x_i}\partial_{x_j}-f_{x_j}\partial_{x_i}$ span the tangent
+space of the smooth surface. Pick one $X$ transverse to the
+curve generically. On the smooth surface $X$ lowers positive order
+along the curve by one, as seen on a local parameter times a unit
+and its powers. Take $g=X^{a-1}g_0$. Its restriction has order one
+and $\deg g\le L+a\delta\le7L$.
+
+Below we shrink the working open set by excluding the zeros of
+a bounded number of polynomials of degree $O(L)$ that are nonzero
+in the function field $E=\KK(V)$. Their product gives $J$. We may
+therefore pivot on a nonzero gradient minor.
+
+\head{Directions.}
+Write $e_j$ for the $j$th standard unit vector. A moving sample
+point $x=v-\zz\times u$ has $\partial_j x=-e_j\times u$.
+For every chosen equation $f$ this gives
+\begin{equation}\label{first}
+  \partial_j f(x) - \nabla f(x)\cdot(e_j\times u)=0
+               \qquad(1\le j\le3),
+\end{equation}
+where $\partial_j f$ differentiates coefficients only.
+For one nonzero gradient the homogeneous system has kernel
+its span. Two independent gradients give zero kernel.
+Solve over $E$. Inconsistency excludes all sample points on
+our open set by a nonzero augmented minor. Otherwise we obtain
+$u=b(x)$ for a curve and
+\[
+             u=b(x)+t a(x)
+\]
+for a surface, with one coordinate of $u$ equal to the free
+variable $t$. All rational functions here have numerators and
+denominators of degree $O(L)$.
+
+On $E$, or on $E[t]$ with $t$ held fixed, form
+\[
+    \mathcal D_j=\partial_j-(e_j\times u)\cdot\nabla_x .
+\]
+To see why these are derivations, note that at the generic point the
+differentials of the chosen equations span the conormal space.
+More explicitly, after localising at the prime of $V$ these
+equations generate the prime ideal there by the independent
+minor and Nakayama's lemma. Thus \eqref{first} suffices to
+annihilate all the relations of $x$ over $\KK$ after including
+the derivatives of their coefficients.
+
+A constant pair producing the sample must satisfy
+\begin{equation}\label{second}
+                      \mathcal D_j u=0 \qquad (1\le j\le3).
+\end{equation}
+Indeed, substitute the actual $x=v-\zz\times u$ in the formula
+for $u$, then differentiate the identity in $\KK$. In the curve
+case a nonzero test leaves no points after shrinking. If every
+test is zero, keep the field $E$. In the surface case these
+tests are polynomials in $t$ of degree at most two. If they
+vanish identically, keep $E(t)$ with $t$ transcendental.
+We next address the remaining surface case.
+
+\head{At most two branches.}
+Let $P$ be the monic squarefree part of the gcd of the nonzero
+tests in \eqref{second} over $E$. For the common roots to
+specialise correctly we retain the divisions and the B\'ezout
+identity for the gcd, the divisibilities of the gcd by $P$ and
+of $P^2$ by the gcd, and the nonzero discriminant of $P$ when
+it has positive degree. At a sample the value of $t$ is a
+constant coordinate of $u$. Differentiating $P(t)=0$ on this
+sample thus gives all $\mathcal D_jP(t)=0$. Put
+\[
+        H=\gcd(P,\mathcal D_1P,\mathcal D_2P,\mathcal D_3P)
+\]
+with monic normalisation and retain the same division and
+B\'ezout data. A constant $H$ leaves no samples. Each irreducible
+factor $Q$ of $H$ gives a field $E[t]/(Q)$. The derivations
+descend to this field with $\mathcal D_jt=0$ since
+$Q\mid\mathcal D_jP$ and $Q$ is coprime to $P/Q$.
+Equation \eqref{second} holds there. All degree costs asserted
+so far follow by boundedly many field operations, differentiations
+and gcd operations on polynomials of bounded degree in $t$.
+We need denominators for the monic $H$ and the tests, with
+no coefficient estimates on a factorisation of $H$.
+
+\head{Descent to constant parameters.}
+Let $B$ be any retained field. Its transcendence degree over
+$\KK$ is $h$, except in the free surface case where it is three.
+Define $v=x+\zz\times u$ in $B$. We have
+\[
+    \mathcal D_j u=\mathcal D_j v=0,\qquad
+    B=\KK(u,v).
+\]
+The last equality follows from $x=v-\zz\times u$ and, if present,
+the specified coordinate $t$ of $u$. Write $L_0=\C(u,v)$.
+The three observer coordinates are algebraically independent
+over $L_0$. Indeed a nonzero relation of least degree would, by
+differentiation, have all first formal derivatives zero in
+characteristic zero. Since $\KK$ is algebraic over $\C(\zz)$,
+\[
+              \trdeg_{\C} L_0=\trdeg_{\KK} B .
+\]
+Let $W$ be the irreducible affine variety over $\C$ with generic
+point $(u,v)$ over $\C$. Its base extension to $\KK$ is still
+irreducible because $\C$ is algebraically closed. The dimension
+equality shows that the same point is generic on this base
+extension over $\KK$. Its image under $\view$ is generic on $V$.
+
+The original sample pairs on the open set lie in the union
+of the resulting $W$. In the rational and free cases any
+polynomial over $\C$ vanishing on $W$ is an identity after
+substitution, polynomial in the free variable when present.
+In the finite case take a polynomial vanishing on the union.
+Its substitution vanishes modulo every factor of $H$, hence
+modulo $H$. Monic division by $H$ uses only coefficients already
+regular on the open set. Its remainder is identically zero there,
+including at the sample. This proves the claimed membership
+without discarding any extra points.
+
+\head{Degree for a finite branch.}
+Here $\dim W=h\le2$. Consider the projective linear projection
+\[
+        [s:u:v]\longmapsto [s:v-\zz\times u].
+\]
+Its centre misses the projective closure of $W$. Indeed at
+infinity the part of that closure has dimension at most $h-1$
+over $\C$. For any fixed projective point $[0:u:v]$ there, the
+condition $v=\zz\times u$ either is impossible or leaves an
+affine line of observers since $u\ne0$. Thus the incidence
+of centres has dimension at most $h<3$ and cannot contain
+the generic observer.
+
+The resulting map of projective closures is finite. For example,
+the homogeneous ideal generated on the source by the target
+linear forms contains a power of the irrelevant ideal by the
+Nullstellensatz, so the coordinate ring is finite over the
+subalgebra they generate. The map has degree $[B:E]\le2$.
+Comparing leading coefficients gives
+\[
+                        \deg W=[B:E]d .
+\]
+Indeed the homogeneous ring extension has the same rank,
+by using the common coordinate $s$ on the affine charts.
+
+\head{The free surface.}
+Here $t$ is transcendental over $E$, and $W$ has dimension three.
+Take $t'$ transcendental over $B$ and replace $t$ by $t'$ in
+$u=b(x)+ta(x)$ and $v=x+\zz\times u$ to obtain $(u',v')$.
+Both pairs lie in $W$ and $u\ne u'$. Jointly with $\zz$ they
+have transcendence degree seven over $\C$. Indeed they recover
+$x,t,t'$ and $\zz$, with $x$ of transcendence degree two over
+$\KK$. But $v-v'=\zz\times(u-u')$ leaves at most one free
+coordinate of $\zz$ over the two pairs. Thus the pairs have
+transcendence degree six and are jointly generic on $W\times W$.
+Their difference satisfies $(u-u')\cdot(v-v')=0$. This polynomial
+identity therefore holds everywhere on $W\times W$ and gives
+condition 2 on the corresponding sample. This completes the proof.
+\end{proof}
+
+\sect{Counting and passage to the union of flats}
+
+We give the quantitative conclusion, keeping the degree $L$ in
+the curve case. On a curve from Lemma~\ref{lift}, at most
+$O(dL)$ sample points lie on the exceptional locus by B\'ezout.
+Off it, the separators on $S$ and \eqref{upper} on each parameter
+curve count at most $O(dKD)$ pairs. The curve bound is consequently
+\[
+             |T\cap V|\ll d(KD+L).
+\]
+For an irreducible surface of degree $d\le D$ the exceptional
+set is an intersection of its equation with a polynomial of
+degree $O(d)$ coprime to it. Its curve components have total
+degree $O(d^2)$ and are defined as components at degree $O(d)$.
+The intersection in affine three-space is empty or pure of
+dimension one by the principal ideal theorem. Applying the curve
+bound there costs $O(d^2 KD)$. Off that intersection, either
+\eqref{upper} on the parameter surfaces or the orthogonality
+cap gives
+\[
+          |T\cap V|\ll d(K^2+M)D^2 ,
+\]
+where the displayed estimate also absorbs the exceptional set.
+
+Now form the degree-$D$ zero set of $T$ in $\KK^3$ as in
+\eqref{lower}. A surface component has degree at most $D$
+since its equation divides any nonzero defining polynomial.
+Each point component contains at most one sample, and the
+dimension-three case is bounded by the first size hypothesis.
+Summing the preceding estimates yields
+\[
+  |S|\ll (M+K^2)\sum_{h=0}^3 a_h D^h
+       \ll (M+K^2)\HHil_T(D).
+\]
+This is a matrix rank over $\KK$. Its value holds on a nonempty
+open set of observers by a nonzero minor. All entries of the
+evaluation matrix are polynomials in $\zz$. For real $S$ that
+minor is real and is nonzero somewhere on $\R^3$.
+
+Finally take $r=\HHil_T(D)$ monomials in $x$ with independent
+evaluation columns over $\KK$. Their products with all monomials
+in $\zz$ of degree at most $D$ are independent on $\mathcal F$.
+A scalar relation would give a relation over $\KK$ after
+evaluating $x=\view(u,v)$, forcing each coefficient polynomial
+in the observer to vanish. Consequently
+\[
+  2^6\HHil_{\mathcal F}(D)\ge \HHil_{\mathcal F}(2D)
+                 \ge r\binom{D+3}{3}.
+\]
+This proves \eqref{target}. For real data the same argument
+applies since the real points of each real affine flat are
+Zariski dense in its complexification. \hfill$\square$
+
+\head{Scope and attribution.}
+The component estimate, the use of first and second tangency
+conditions and the distinction between finite and free families
+draw on the polynomial and concentration arguments of \cite{O}.
+The proof here puts the observer in the coefficient field.
+The dimension and degree arguments then use constant parameters
+and the centre of one moving projection. The jet proof of
+\eqref{upper} is adapted from the parallel formalisation work in
+this project. No claim of priority for these methods is made.
+
+This supplement gives an alternative to the global component
+argument of the companion manuscript, version 13. Its use is
+optional. The local weighted line estimate and the other steps
+of the energy proof have separate arguments. The Lean implication
+from a single projected rank bound to the ambient one does not
+by itself certify the moving-point argument above.
+
+\head{Provenance.}
+This mathematical argument, the text and the internal checks
+were generated by AI at the user's direction. This is a local
+research draft for verification. No human authorship of the
+proof, peer review or journal acceptance is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+S. Bardwell-Evans and A. Sheffer,
+\href{https://arxiv.org/pdf/1705.10963v2\#page=39}{A reduction for the distinct distances problem in $\R^d$}, arXiv:1705.10963v2, p.~39.
+
+\bibitem{Ch}
+M.~Chardin,
+\href{https://doi.org/10.24033/bsmf.2124}{Une majoration de la fonction
+de Hilbert et ses cons\'equences pour l'interpolation alg\'ebrique},
+\emph{Bull. Soc. Math. France} \textbf{117} (1989), 305--318.
+
+\bibitem{O}
+OpenAI, \href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-higher-dimensional-Erdos-distinct-distances-conjecture-September-23-2026/paper.pdf}{The higher-dimensional Erd\H{o}s distinct-distances conjecture},
+OpenAI Math Release preprint, 23 September 2026,
+revision \texttt{adc7f1241b42}. See the component rank lemma and Appendix A.
+\end{thebibliography}
+\end{document}
