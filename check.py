@@ -74,10 +74,17 @@ def colors():
         [(s*(i==0),s*(i==1),s*(i==2)) for s in (-1,1) for i in range(3)],
         [(0,0,0),(1,0,0),(0,1,0),(0,0,1),(2,0,0),(1,1,1)]]:
         S=range(len(points));C=range(1<<len(S))
+        # The same point-pair distances and subset membership recur in every
+        # counter. Prepare them once; still enumerate every ordered pair.
+        distances = [[sum((a-b)**2 for a,b in zip(u,v)) for v in points]
+                     for u in points]
+        members = [tuple(i for i in S if mask>>i&1) for mask in C]
+
         def groups(x,y):
-            return Counter(sum((a-b)**2 for a,b in zip(u,v))for i,u in enumerate(points)
-                           if x>>i&1 for j,v in enumerate(points) if y>>j&1)
+            return Counter(distances[i][j] for i in members[x] for j in members[y])
         data={(x,y):groups(x,y) for x in C for y in C}
+        energies = {pair: sum(k*k for k in counter.values())
+                    for pair, counter in data.items()}
         for (x,y),full in data.items():
             if not x or not y:continue
             count+=1;overlap+=bool(x&y)
@@ -85,10 +92,11 @@ def colors():
             assert sum(full.values())==x.bit_count()*y.bit_count()
             obs=Counter();e2=0
             for red in C:
-                new=data[x&red,y&~red]
+                pair = (x&red,y&~red)
+                new=data[pair]
                 obs.update(new)
                 assert not new[0]
-                e2+=sum(k*k for k in new.values());trials+=1
+                e2+=energies[pair];trials+=1
             q=sum(k*k for d,k in full.items()if d)
             assert all(4*obs[d]==len(C)*k for d,k in full.items()if d)
             assert 16*e2>=q*len(C)
